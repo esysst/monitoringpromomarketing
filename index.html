@@ -2035,26 +2035,30 @@
       document.getElementById('ovRpmStok').textContent = formatInt(rpmStok);
 
       // Grafik Perbandingan Per AM
+      const rekapanAmSorted = groups.amGroups.slice().sort((a, b) =>
+        (toNum(b.ttmRedeemPct) + toNum(b.pwpRedeemPct) + toNum(b.rpmAchPct)) -
+        (toNum(a.ttmRedeemPct) + toNum(a.pwpRedeemPct) + toNum(a.rpmAchPct))
+      );
       upsertChart('chartRekapanAm', {
         type: 'bar',
         data: {
-          labels: groups.amGroups.map(g => g.name),
+          labels: rekapanAmSorted.map(g => g.name),
           datasets: [
             {
               label: '%Redeem TTM',
-              data: groups.amGroups.map(g => Number(pctNumericValue(g.ttmRedeemPct).toFixed(2))),
+              data: rekapanAmSorted.map(g => Number(pctNumericValue(g.ttmRedeemPct).toFixed(2))),
               backgroundColor: '#f59e0b',
               borderRadius: 8
             },
             {
               label: '%Redeem PWP Tisu',
-              data: groups.amGroups.map(g => Number(pctNumericValue(g.pwpRedeemPct).toFixed(2))),
+              data: rekapanAmSorted.map(g => Number(pctNumericValue(g.pwpRedeemPct).toFixed(2))),
               backgroundColor: '#10b981',
               borderRadius: 8
             },
             {
               label: 'Achievement RPM',
-              data: groups.amGroups.map(g => Number(pctNumericValue(g.rpmAchPct).toFixed(2))),
+              data: rekapanAmSorted.map(g => Number(pctNumericValue(g.rpmAchPct).toFixed(2))),
               backgroundColor: '#7c3aed',
               borderRadius: 8
             }
@@ -2064,26 +2068,30 @@
       });
 
       // Grafik Perbandingan Per AC
+      const rekapanAcSorted = groups.acGroups.slice().sort((a, b) =>
+        (toNum(b.ttmRedeemPct) + toNum(b.pwpRedeemPct) + toNum(b.rpmAchPct)) -
+        (toNum(a.ttmRedeemPct) + toNum(a.pwpRedeemPct) + toNum(a.rpmAchPct))
+      );
       upsertChart('chartRekapanAc', {
         type: 'bar',
         data: {
-          labels: groups.acGroups.map(g => g.name),
+          labels: rekapanAcSorted.map(g => g.name),
           datasets: [
             {
               label: '%Redeem TTM',
-              data: groups.acGroups.map(g => Number(pctNumericValue(g.ttmRedeemPct).toFixed(2))),
+              data: rekapanAcSorted.map(g => Number(pctNumericValue(g.ttmRedeemPct).toFixed(2))),
               backgroundColor: '#f59e0b',
               borderRadius: 8
             },
             {
               label: '%Redeem PWP Tisu',
-              data: groups.acGroups.map(g => Number(pctNumericValue(g.pwpRedeemPct).toFixed(2))),
+              data: rekapanAcSorted.map(g => Number(pctNumericValue(g.pwpRedeemPct).toFixed(2))),
               backgroundColor: '#10b981',
               borderRadius: 8
             },
             {
               label: 'Achievement RPM',
-              data: groups.acGroups.map(g => Number(pctNumericValue(g.rpmAchPct).toFixed(2))),
+              data: rekapanAcSorted.map(g => Number(pctNumericValue(g.rpmAchPct).toFixed(2))),
               backgroundColor: '#7c3aed',
               borderRadius: 8
             }
@@ -2206,26 +2214,27 @@
       document.getElementById('ttmKpiAch').textContent = formatPct(achPct);
 
       // Grafik TTM Per AM: Target (Col C), Redemption, dan Achievement
+      const ttmAmSorted = groups.amGroups.slice().sort((a, b) => toNum(b.ttmAchPct) - toNum(a.ttmAchPct));
       upsertChart('chartTtmAm', {
         type: 'bar',
         data: {
-          labels: groups.amGroups.map(g => g.name),
+          labels: ttmAmSorted.map(g => g.name),
           datasets: [
             {
               label: 'Target (Col C)',
-              data: groups.amGroups.map(g => Number(pctNumericValue(g.ttmTargetPct).toFixed(2))),
+              data: ttmAmSorted.map(g => Number(pctNumericValue(g.ttmTargetPct).toFixed(2))),
               backgroundColor: '#6366f1',
               borderRadius: 8
             },
             {
               label: 'Redemption',
-              data: groups.amGroups.map(g => Number(pctNumericValue(g.ttmRedeemPct).toFixed(2))),
+              data: ttmAmSorted.map(g => Number(pctNumericValue(g.ttmRedeemPct).toFixed(2))),
               backgroundColor: '#f59e0b',
               borderRadius: 8
             },
             {
               label: 'Achievement',
-              data: groups.amGroups.map(g => Number(pctNumericValue(g.ttmAchPct).toFixed(2))),
+              data: ttmAmSorted.map(g => Number(pctNumericValue(g.ttmAchPct).toFixed(2))),
               backgroundColor: '#10b981',
               borderRadius: 8
             }
@@ -2235,26 +2244,27 @@
       });
 
       // Grafik TTM Per AC: Target (Col C), Redemption, dan Achievement
+      const ttmAcSorted = groups.acGroups.slice().sort((a, b) => toNum(b.ttmAchPct) - toNum(a.ttmAchPct));
       upsertChart('chartTtmAc', {
         type: 'bar',
         data: {
-          labels: groups.acGroups.map(g => g.name),
+          labels: ttmAcSorted.map(g => g.name),
           datasets: [
             {
               label: 'Target (Col C)',
-              data: groups.acGroups.map(g => Number(pctNumericValue(g.ttmTargetPct).toFixed(2))),
+              data: ttmAcSorted.map(g => Number(pctNumericValue(g.ttmTargetPct).toFixed(2))),
               backgroundColor: '#6366f1',
               borderRadius: 8
             },
             {
               label: 'Redemption',
-              data: groups.acGroups.map(g => Number(pctNumericValue(g.ttmRedeemPct).toFixed(2))),
+              data: ttmAcSorted.map(g => Number(pctNumericValue(g.ttmRedeemPct).toFixed(2))),
               backgroundColor: '#f59e0b',
               borderRadius: 8
             },
             {
               label: 'Achievement',
-              data: groups.acGroups.map(g => Number(pctNumericValue(g.ttmAchPct).toFixed(2))),
+              data: ttmAcSorted.map(g => Number(pctNumericValue(g.ttmAchPct).toFixed(2))),
               backgroundColor: '#10b981',
               borderRadius: 8
             }
@@ -2374,20 +2384,21 @@
       document.getElementById('pwpKpiSalesMember').textContent = formatPct(memberPct);
 
       // Grafik Bar PWP Tisu Per AM
+      const pwpAmSorted = groups.amGroups.slice().sort((a, b) => toNum(b.pwpRedeemPct) - toNum(a.pwpRedeemPct));
       upsertChart('chartPwpAm', {
         type: 'bar',
         data: {
-          labels: groups.amGroups.map(g => g.name),
+          labels: pwpAmSorted.map(g => g.name),
           datasets: [
             {
               label: 'Redemption (BILL TISSUE / BILL >100K)',
-              data: groups.amGroups.map(g => Number(pctNumericValue(g.pwpRedeemPct).toFixed(2))),
+              data: pwpAmSorted.map(g => Number(pctNumericValue(g.pwpRedeemPct).toFixed(2))),
               backgroundColor: '#10b981',
               borderRadius: 8
             },
             {
               label: '%Sales Member (SALES MEMBER / SALES ALL)',
-              data: groups.amGroups.map(g => Number(pctNumericValue(g.pwpSalesMemberPct).toFixed(2))),
+              data: pwpAmSorted.map(g => Number(pctNumericValue(g.pwpSalesMemberPct).toFixed(2))),
               backgroundColor: '#0284c7',
               borderRadius: 8
             }
@@ -2397,20 +2408,21 @@
       });
 
       // Grafik Bar PWP Tisu Per AC
+      const pwpAcSorted = groups.acGroups.slice().sort((a, b) => toNum(b.pwpRedeemPct) - toNum(a.pwpRedeemPct));
       upsertChart('chartPwpAc', {
         type: 'bar',
         data: {
-          labels: groups.acGroups.map(g => g.name),
+          labels: pwpAcSorted.map(g => g.name),
           datasets: [
             {
               label: 'Redemption (BILL TISSUE / BILL >100K)',
-              data: groups.acGroups.map(g => Number(pctNumericValue(g.pwpRedeemPct).toFixed(2))),
+              data: pwpAcSorted.map(g => Number(pctNumericValue(g.pwpRedeemPct).toFixed(2))),
               backgroundColor: '#10b981',
               borderRadius: 8
             },
             {
               label: '%Sales Member (SALES MEMBER / SALES ALL)',
-              data: groups.acGroups.map(g => Number(pctNumericValue(g.pwpSalesMemberPct).toFixed(2))),
+              data: pwpAcSorted.map(g => Number(pctNumericValue(g.pwpSalesMemberPct).toFixed(2))),
               backgroundColor: '#0284c7',
               borderRadius: 8
             }
@@ -2518,14 +2530,15 @@
       document.getElementById('rpmKpiStok').textContent = formatInt(stokSum);
 
       // Grafik Bar Achievement RPM Per AM (Net Sales ACV / Net Sales Target)
+      const rpmAmSorted = groups.amGroups.slice().sort((a, b) => toNum(b.rpmAchPct) - toNum(a.rpmAchPct));
       upsertChart('chartRpmAm', {
         type: 'bar',
         data: {
-          labels: groups.amGroups.map(g => g.name),
+          labels: rpmAmSorted.map(g => g.name),
           datasets: [
             {
               label: 'Achievement RPM (Net Sales ACV / Target)',
-              data: groups.amGroups.map(g => Number(pctNumericValue(g.rpmAchPct).toFixed(2))),
+              data: rpmAmSorted.map(g => Number(pctNumericValue(g.rpmAchPct).toFixed(2))),
               backgroundColor: '#7c3aed',
               borderRadius: 8
             }
@@ -2535,14 +2548,15 @@
       });
 
       // Grafik Bar Achievement RPM Per AC (Net Sales ACV / Net Sales Target)
+      const rpmAcSorted = groups.acGroups.slice().sort((a, b) => toNum(b.rpmAchPct) - toNum(a.rpmAchPct));
       upsertChart('chartRpmAc', {
         type: 'bar',
         data: {
-          labels: groups.acGroups.map(g => g.name),
+          labels: rpmAcSorted.map(g => g.name),
           datasets: [
             {
               label: 'Achievement RPM (Net Sales ACV / Target)',
-              data: groups.acGroups.map(g => Number(pctNumericValue(g.rpmAchPct).toFixed(2))),
+              data: rpmAcSorted.map(g => Number(pctNumericValue(g.rpmAchPct).toFixed(2))),
               backgroundColor: '#6366f1',
               borderRadius: 8
             }
