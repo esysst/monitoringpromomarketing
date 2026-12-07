@@ -542,14 +542,17 @@
         <!-- Grafik Perbandingan Per AM dan Per AC (Menu Rekapan) -->
         <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
           <!-- Grafik Per AM -->
-          <div class="glass-card rounded-3xl p-5">
-            <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
-              <div>
-                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Grafik Perbandingan Per AM</h3>
-                <p class="text-xs text-slate-500">%Redeem TTM, %Redeem PWP Tisu (Bill Tissue &divide; Bill &gt;100K), &amp; Achievement RPM</p>
+          <div class="glass-card rounded-3xl p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5 mb-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Grafik Perbandingan Per AM</h3>
+                  <p class="text-xs text-slate-500">%Redeem TTM, %Redeem PWP Tisu (Bill Tissue &divide; Bill &gt;100K), &amp; Achievement RPM</p>
+                </div>
+                <span class="sm:hidden px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 shrink-0">Per AM</span>
               </div>
-              <div class="flex flex-wrap items-center gap-1.5">
-                <select id="sortChartRekapanAm" onchange="onChartSortChange('rekapanAm', this.value)" aria-label="Sort Grafik Per AM" class="px-2.5 py-1 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white text-[11px] font-bold text-slate-700 outline-none focus:border-indigo-500">
+              <div class="flex items-center gap-2 w-full sm:w-auto">
+                <select id="sortChartRekapanAm" onchange="onChartSortChange('rekapanAm', this.value)" aria-label="Sort Grafik Per AM" class="w-full sm:w-auto px-3 py-2 sm:py-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-white text-xs sm:text-[11px] font-bold text-slate-800 outline-none focus:border-indigo-500 shadow-2xs">
                   <option value="total:desc">Sort: Total Gabungan (Tertinggi)</option>
                   <option value="ttmRedeemPct:desc">Sort: %Redeem TTM (Tertinggi)</option>
                   <option value="pwpRedeemPct:desc">Sort: %Redeem PWP Tisu (Tertinggi)</option>
@@ -559,7 +562,7 @@
                   <option value="rpmAchPct:asc">Sort: Achievement RPM (Terendah)</option>
                   <option value="name:asc">Sort: Nama AM (A - Z)</option>
                 </select>
-                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700">Per AM</span>
+                <span class="hidden sm:inline-flex px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 shrink-0">Per AM</span>
               </div>
             </div>
             <div class="chart-box">
@@ -568,14 +571,17 @@
           </div>
 
           <!-- Grafik Per AC -->
-          <div class="glass-card rounded-3xl p-5">
-            <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
-              <div>
-                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Grafik Perbandingan Per AC</h3>
-                <p class="text-xs text-slate-500">%Redeem TTM, %Redeem PWP Tisu (Bill Tissue &divide; Bill &gt;100K), &amp; Achievement RPM</p>
+          <div class="glass-card rounded-3xl p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5 mb-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Grafik Perbandingan Per AC</h3>
+                  <p class="text-xs text-slate-500">%Redeem TTM, %Redeem PWP Tisu (Bill Tissue &divide; Bill &gt;100K), &amp; Achievement RPM</p>
+                </div>
+                <span class="sm:hidden px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 shrink-0">Per AC</span>
               </div>
-              <div class="flex flex-wrap items-center gap-1.5">
-                <select id="sortChartRekapanAc" onchange="onChartSortChange('rekapanAc', this.value)" aria-label="Sort Grafik Per AC" class="px-2.5 py-1 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white text-[11px] font-bold text-slate-700 outline-none focus:border-emerald-500">
+              <div class="flex items-center gap-2 w-full sm:w-auto">
+                <select id="sortChartRekapanAc" onchange="onChartSortChange('rekapanAc', this.value)" aria-label="Sort Grafik Per AC" class="w-full sm:w-auto px-3 py-2 sm:py-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-white text-xs sm:text-[11px] font-bold text-slate-800 outline-none focus:border-emerald-500 shadow-2xs">
                   <option value="total:desc">Sort: Total Gabungan (Tertinggi)</option>
                   <option value="ttmRedeemPct:desc">Sort: %Redeem TTM (Tertinggi)</option>
                   <option value="pwpRedeemPct:desc">Sort: %Redeem PWP Tisu (Tertinggi)</option>
@@ -585,7 +591,7 @@
                   <option value="rpmAchPct:asc">Sort: Achievement RPM (Terendah)</option>
                   <option value="name:asc">Sort: Nama AC (A - Z)</option>
                 </select>
-                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700">Per AC</span>
+                <span class="hidden sm:inline-flex px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 shrink-0">Per AC</span>
               </div>
             </div>
             <div class="chart-box">
@@ -645,14 +651,17 @@
 
         <!-- Grafik Rekap TTM Per AM & Per AC (Menampilkan Target, Redemption & Achievement) -->
         <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
-          <div class="glass-card rounded-3xl p-5">
-            <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
-              <div>
-                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Rekap TTM Per AM (Grafik Bar)</h3>
-                <p class="text-xs text-slate-500">Menampilkan Target (Col C), Redemption, dan Achievement</p>
+          <div class="glass-card rounded-3xl p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5 mb-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Rekap TTM Per AM (Grafik Bar)</h3>
+                  <p class="text-xs text-slate-500">Menampilkan Target (Col C), Redemption, dan Achievement</p>
+                </div>
+                <span class="sm:hidden px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 shrink-0">AM</span>
               </div>
-              <div class="flex flex-wrap items-center gap-1.5">
-                <select id="sortChartTtmAm" onchange="onChartSortChange('ttmAm', this.value)" aria-label="Sort Grafik TTM Per AM" class="px-2.5 py-1 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white text-[11px] font-bold text-slate-700 outline-none focus:border-amber-500">
+              <div class="flex items-center gap-2 w-full sm:w-auto">
+                <select id="sortChartTtmAm" onchange="onChartSortChange('ttmAm', this.value)" aria-label="Sort Grafik TTM Per AM" class="w-full sm:w-auto px-3 py-2 sm:py-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-white text-xs sm:text-[11px] font-bold text-slate-800 outline-none focus:border-amber-500 shadow-2xs">
                   <option value="ttmAchPct:desc">Sort: Achievement (Tertinggi)</option>
                   <option value="ttmRedeemPct:desc">Sort: Redemption (Tertinggi)</option>
                   <option value="ttmTargetPct:desc">Sort: Target Col C (Tertinggi)</option>
@@ -661,7 +670,7 @@
                   <option value="ttmTargetPct:asc">Sort: Target Col C (Terendah)</option>
                   <option value="name:asc">Sort: Nama AM (A - Z)</option>
                 </select>
-                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700">AM</span>
+                <span class="hidden sm:inline-flex px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 shrink-0">AM</span>
               </div>
             </div>
             <div class="chart-box">
@@ -669,14 +678,17 @@
             </div>
           </div>
 
-          <div class="glass-card rounded-3xl p-5">
-            <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
-              <div>
-                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Rekap TTM Per AC (Grafik Bar)</h3>
-                <p class="text-xs text-slate-500">Menampilkan Target (Col C), Redemption, dan Achievement</p>
+          <div class="glass-card rounded-3xl p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5 mb-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Rekap TTM Per AC (Grafik Bar)</h3>
+                  <p class="text-xs text-slate-500">Menampilkan Target (Col C), Redemption, dan Achievement</p>
+                </div>
+                <span class="sm:hidden px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 shrink-0">AC</span>
               </div>
-              <div class="flex flex-wrap items-center gap-1.5">
-                <select id="sortChartTtmAc" onchange="onChartSortChange('ttmAc', this.value)" aria-label="Sort Grafik TTM Per AC" class="px-2.5 py-1 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white text-[11px] font-bold text-slate-700 outline-none focus:border-indigo-500">
+              <div class="flex items-center gap-2 w-full sm:w-auto">
+                <select id="sortChartTtmAc" onchange="onChartSortChange('ttmAc', this.value)" aria-label="Sort Grafik TTM Per AC" class="w-full sm:w-auto px-3 py-2 sm:py-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-white text-xs sm:text-[11px] font-bold text-slate-800 outline-none focus:border-indigo-500 shadow-2xs">
                   <option value="ttmAchPct:desc">Sort: Achievement (Tertinggi)</option>
                   <option value="ttmRedeemPct:desc">Sort: Redemption (Tertinggi)</option>
                   <option value="ttmTargetPct:desc">Sort: Target Col C (Tertinggi)</option>
@@ -685,7 +697,7 @@
                   <option value="ttmTargetPct:asc">Sort: Target Col C (Terendah)</option>
                   <option value="name:asc">Sort: Nama AC (A - Z)</option>
                 </select>
-                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700">AC</span>
+                <span class="hidden sm:inline-flex px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 shrink-0">AC</span>
               </div>
             </div>
             <div class="chart-box">
@@ -769,21 +781,24 @@
 
         <!-- Grafik Bar Rekap PWP Tisu Per AM & Per AC -->
         <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
-          <div class="glass-card rounded-3xl p-5">
-            <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
-              <div>
-                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Rekap PWP Tisu Per AM (Grafik Bar)</h3>
-                <p class="text-xs text-slate-500">Redemption (BILL TISSUE / BILL &gt;100K) &amp; %Sales Member (SALES MEMBER / SALES ALL)</p>
+          <div class="glass-card rounded-3xl p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5 mb-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Rekap PWP Tisu Per AM (Grafik Bar)</h3>
+                  <p class="text-xs text-slate-500">Redemption (BILL TISSUE / BILL &gt;100K) &amp; %Sales Member (SALES MEMBER / SALES ALL)</p>
+                </div>
+                <span class="sm:hidden px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 shrink-0">AM</span>
               </div>
-              <div class="flex flex-wrap items-center gap-1.5">
-                <select id="sortChartPwpAm" onchange="onChartSortChange('pwpAm', this.value)" aria-label="Sort Grafik PWP Tisu Per AM" class="px-2.5 py-1 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white text-[11px] font-bold text-slate-700 outline-none focus:border-emerald-500">
+              <div class="flex items-center gap-2 w-full sm:w-auto">
+                <select id="sortChartPwpAm" onchange="onChartSortChange('pwpAm', this.value)" aria-label="Sort Grafik PWP Tisu Per AM" class="w-full sm:w-auto px-3 py-2 sm:py-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-white text-xs sm:text-[11px] font-bold text-slate-800 outline-none focus:border-emerald-500 shadow-2xs">
                   <option value="pwpRedeemPct:desc">Sort: Redemption (Tertinggi)</option>
                   <option value="pwpSalesMemberPct:desc">Sort: %Sales Member (Tertinggi)</option>
                   <option value="pwpRedeemPct:asc">Sort: Redemption (Terendah)</option>
                   <option value="pwpSalesMemberPct:asc">Sort: %Sales Member (Terendah)</option>
                   <option value="name:asc">Sort: Nama AM (A - Z)</option>
                 </select>
-                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700">AM</span>
+                <span class="hidden sm:inline-flex px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 shrink-0">AM</span>
               </div>
             </div>
             <div class="chart-box">
@@ -791,21 +806,24 @@
             </div>
           </div>
 
-          <div class="glass-card rounded-3xl p-5">
-            <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
-              <div>
-                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Rekap PWP Tisu Per AC (Grafik Bar)</h3>
-                <p class="text-xs text-slate-500">Redemption (BILL TISSUE / BILL &gt;100K) &amp; %Sales Member (SALES MEMBER / SALES ALL)</p>
+          <div class="glass-card rounded-3xl p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5 mb-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Rekap PWP Tisu Per AC (Grafik Bar)</h3>
+                  <p class="text-xs text-slate-500">Redemption (BILL TISSUE / BILL &gt;100K) &amp; %Sales Member (SALES MEMBER / SALES ALL)</p>
+                </div>
+                <span class="sm:hidden px-2.5 py-1 rounded-full text-[11px] font-bold bg-sky-50 text-sky-700 shrink-0">AC</span>
               </div>
-              <div class="flex flex-wrap items-center gap-1.5">
-                <select id="sortChartPwpAc" onchange="onChartSortChange('pwpAc', this.value)" aria-label="Sort Grafik PWP Tisu Per AC" class="px-2.5 py-1 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white text-[11px] font-bold text-slate-700 outline-none focus:border-sky-500">
+              <div class="flex items-center gap-2 w-full sm:w-auto">
+                <select id="sortChartPwpAc" onchange="onChartSortChange('pwpAc', this.value)" aria-label="Sort Grafik PWP Tisu Per AC" class="w-full sm:w-auto px-3 py-2 sm:py-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-white text-xs sm:text-[11px] font-bold text-slate-800 outline-none focus:border-sky-500 shadow-2xs">
                   <option value="pwpRedeemPct:desc">Sort: Redemption (Tertinggi)</option>
                   <option value="pwpSalesMemberPct:desc">Sort: %Sales Member (Tertinggi)</option>
                   <option value="pwpRedeemPct:asc">Sort: Redemption (Terendah)</option>
                   <option value="pwpSalesMemberPct:asc">Sort: %Sales Member (Terendah)</option>
                   <option value="name:asc">Sort: Nama AC (A - Z)</option>
                 </select>
-                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-sky-50 text-sky-700">AC</span>
+                <span class="hidden sm:inline-flex px-2.5 py-1 rounded-full text-[11px] font-bold bg-sky-50 text-sky-700 shrink-0">AC</span>
               </div>
             </div>
             <div class="chart-box">
@@ -865,20 +883,23 @@
 
         <!-- Grafik Bar Achievement RPM Per AM & Per AC -->
         <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
-          <div class="glass-card rounded-3xl p-5">
-            <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
-              <div>
-                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Rekap Achievement RPM Per AM (Grafik Bar)</h3>
-                <p class="text-xs text-slate-500">Dihitung dari Net Sales ACV (Col H) &divide; Net Sales Target (Col E)</p>
+          <div class="glass-card rounded-3xl p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5 mb-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Rekap Achievement RPM Per AM (Grafik Bar)</h3>
+                  <p class="text-xs text-slate-500">Dihitung dari Net Sales ACV (Col H) &divide; Net Sales Target (Col E)</p>
+                </div>
+                <span class="sm:hidden px-2.5 py-1 rounded-full text-[11px] font-bold bg-violet-50 text-violet-700 shrink-0">AM</span>
               </div>
-              <div class="flex flex-wrap items-center gap-1.5">
-                <select id="sortChartRpmAm" onchange="onChartSortChange('rpmAm', this.value)" aria-label="Sort Grafik RPM Per AM" class="px-2.5 py-1 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white text-[11px] font-bold text-slate-700 outline-none focus:border-violet-500">
+              <div class="flex items-center gap-2 w-full sm:w-auto">
+                <select id="sortChartRpmAm" onchange="onChartSortChange('rpmAm', this.value)" aria-label="Sort Grafik RPM Per AM" class="w-full sm:w-auto px-3 py-2 sm:py-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-white text-xs sm:text-[11px] font-bold text-slate-800 outline-none focus:border-violet-500 shadow-2xs">
                   <option value="rpmAchPct:desc">Sort: Achievement RPM (Tertinggi)</option>
                   <option value="rpmAchPct:asc">Sort: Achievement RPM (Terendah)</option>
                   <option value="name:asc">Sort: Nama AM (A - Z)</option>
                   <option value="name:desc">Sort: Nama AM (Z - A)</option>
                 </select>
-                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-violet-50 text-violet-700">AM</span>
+                <span class="hidden sm:inline-flex px-2.5 py-1 rounded-full text-[11px] font-bold bg-violet-50 text-violet-700 shrink-0">AM</span>
               </div>
             </div>
             <div class="chart-box">
@@ -886,20 +907,23 @@
             </div>
           </div>
 
-          <div class="glass-card rounded-3xl p-5">
-            <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
-              <div>
-                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Rekap Achievement RPM Per AC (Grafik Bar)</h3>
-                <p class="text-xs text-slate-500">Dihitung dari Net Sales ACV (Col H) &divide; Net Sales Target (Col E)</p>
+          <div class="glass-card rounded-3xl p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5 mb-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Rekap Achievement RPM Per AC (Grafik Bar)</h3>
+                  <p class="text-xs text-slate-500">Dihitung dari Net Sales ACV (Col H) &divide; Net Sales Target (Col E)</p>
+                </div>
+                <span class="sm:hidden px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 shrink-0">AC</span>
               </div>
-              <div class="flex flex-wrap items-center gap-1.5">
-                <select id="sortChartRpmAc" onchange="onChartSortChange('rpmAc', this.value)" aria-label="Sort Grafik RPM Per AC" class="px-2.5 py-1 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white text-[11px] font-bold text-slate-700 outline-none focus:border-indigo-500">
+              <div class="flex items-center gap-2 w-full sm:w-auto">
+                <select id="sortChartRpmAc" onchange="onChartSortChange('rpmAc', this.value)" aria-label="Sort Grafik RPM Per AC" class="w-full sm:w-auto px-3 py-2 sm:py-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-white text-xs sm:text-[11px] font-bold text-slate-800 outline-none focus:border-indigo-500 shadow-2xs">
                   <option value="rpmAchPct:desc">Sort: Achievement RPM (Tertinggi)</option>
                   <option value="rpmAchPct:asc">Sort: Achievement RPM (Terendah)</option>
                   <option value="name:asc">Sort: Nama AC (A - Z)</option>
                   <option value="name:desc">Sort: Nama AC (Z - A)</option>
                 </select>
-                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700">AC</span>
+                <span class="hidden sm:inline-flex px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 shrink-0">AC</span>
               </div>
             </div>
             <div class="chart-box">
