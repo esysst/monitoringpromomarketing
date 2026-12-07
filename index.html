@@ -543,12 +543,24 @@
         <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
           <!-- Grafik Per AM -->
           <div class="glass-card rounded-3xl p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
               <div>
                 <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Grafik Perbandingan Per AM</h3>
                 <p class="text-xs text-slate-500">%Redeem TTM, %Redeem PWP Tisu (Bill Tissue &divide; Bill &gt;100K), &amp; Achievement RPM</p>
               </div>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700">Per AM</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <select id="sortChartRekapanAm" onchange="onChartSortChange('rekapanAm', this.value)" aria-label="Sort Grafik Per AM" class="px-2.5 py-1 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white text-[11px] font-bold text-slate-700 outline-none focus:border-indigo-500">
+                  <option value="total:desc">Sort: Total Gabungan (Tertinggi)</option>
+                  <option value="ttmRedeemPct:desc">Sort: %Redeem TTM (Tertinggi)</option>
+                  <option value="pwpRedeemPct:desc">Sort: %Redeem PWP Tisu (Tertinggi)</option>
+                  <option value="rpmAchPct:desc">Sort: Achievement RPM (Tertinggi)</option>
+                  <option value="ttmRedeemPct:asc">Sort: %Redeem TTM (Terendah)</option>
+                  <option value="pwpRedeemPct:asc">Sort: %Redeem PWP Tisu (Terendah)</option>
+                  <option value="rpmAchPct:asc">Sort: Achievement RPM (Terendah)</option>
+                  <option value="name:asc">Sort: Nama AM (A - Z)</option>
+                </select>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700">Per AM</span>
+              </div>
             </div>
             <div class="chart-box">
               <canvas id="chartRekapanAm"></canvas>
@@ -557,12 +569,24 @@
 
           <!-- Grafik Per AC -->
           <div class="glass-card rounded-3xl p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
               <div>
                 <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Grafik Perbandingan Per AC</h3>
                 <p class="text-xs text-slate-500">%Redeem TTM, %Redeem PWP Tisu (Bill Tissue &divide; Bill &gt;100K), &amp; Achievement RPM</p>
               </div>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700">Per AC</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <select id="sortChartRekapanAc" onchange="onChartSortChange('rekapanAc', this.value)" aria-label="Sort Grafik Per AC" class="px-2.5 py-1 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white text-[11px] font-bold text-slate-700 outline-none focus:border-emerald-500">
+                  <option value="total:desc">Sort: Total Gabungan (Tertinggi)</option>
+                  <option value="ttmRedeemPct:desc">Sort: %Redeem TTM (Tertinggi)</option>
+                  <option value="pwpRedeemPct:desc">Sort: %Redeem PWP Tisu (Tertinggi)</option>
+                  <option value="rpmAchPct:desc">Sort: Achievement RPM (Tertinggi)</option>
+                  <option value="ttmRedeemPct:asc">Sort: %Redeem TTM (Terendah)</option>
+                  <option value="pwpRedeemPct:asc">Sort: %Redeem PWP Tisu (Terendah)</option>
+                  <option value="rpmAchPct:asc">Sort: Achievement RPM (Terendah)</option>
+                  <option value="name:asc">Sort: Nama AC (A - Z)</option>
+                </select>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700">Per AC</span>
+              </div>
             </div>
             <div class="chart-box">
               <canvas id="chartRekapanAc"></canvas>
@@ -622,12 +646,23 @@
         <!-- Grafik Rekap TTM Per AM & Per AC (Menampilkan Target, Redemption & Achievement) -->
         <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
           <div class="glass-card rounded-3xl p-5">
-            <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
               <div>
                 <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Rekap TTM Per AM (Grafik Bar)</h3>
                 <p class="text-xs text-slate-500">Menampilkan Target (Col C), Redemption, dan Achievement</p>
               </div>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700">AM</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <select id="sortChartTtmAm" onchange="onChartSortChange('ttmAm', this.value)" aria-label="Sort Grafik TTM Per AM" class="px-2.5 py-1 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white text-[11px] font-bold text-slate-700 outline-none focus:border-amber-500">
+                  <option value="ttmAchPct:desc">Sort: Achievement (Tertinggi)</option>
+                  <option value="ttmRedeemPct:desc">Sort: Redemption (Tertinggi)</option>
+                  <option value="ttmTargetPct:desc">Sort: Target Col C (Tertinggi)</option>
+                  <option value="ttmAchPct:asc">Sort: Achievement (Terendah)</option>
+                  <option value="ttmRedeemPct:asc">Sort: Redemption (Terendah)</option>
+                  <option value="ttmTargetPct:asc">Sort: Target Col C (Terendah)</option>
+                  <option value="name:asc">Sort: Nama AM (A - Z)</option>
+                </select>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700">AM</span>
+              </div>
             </div>
             <div class="chart-box">
               <canvas id="chartTtmAm"></canvas>
@@ -635,12 +670,23 @@
           </div>
 
           <div class="glass-card rounded-3xl p-5">
-            <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
               <div>
                 <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Rekap TTM Per AC (Grafik Bar)</h3>
                 <p class="text-xs text-slate-500">Menampilkan Target (Col C), Redemption, dan Achievement</p>
               </div>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700">AC</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <select id="sortChartTtmAc" onchange="onChartSortChange('ttmAc', this.value)" aria-label="Sort Grafik TTM Per AC" class="px-2.5 py-1 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white text-[11px] font-bold text-slate-700 outline-none focus:border-indigo-500">
+                  <option value="ttmAchPct:desc">Sort: Achievement (Tertinggi)</option>
+                  <option value="ttmRedeemPct:desc">Sort: Redemption (Tertinggi)</option>
+                  <option value="ttmTargetPct:desc">Sort: Target Col C (Tertinggi)</option>
+                  <option value="ttmAchPct:asc">Sort: Achievement (Terendah)</option>
+                  <option value="ttmRedeemPct:asc">Sort: Redemption (Terendah)</option>
+                  <option value="ttmTargetPct:asc">Sort: Target Col C (Terendah)</option>
+                  <option value="name:asc">Sort: Nama AC (A - Z)</option>
+                </select>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700">AC</span>
+              </div>
             </div>
             <div class="chart-box">
               <canvas id="chartTtmAc"></canvas>
@@ -724,12 +770,21 @@
         <!-- Grafik Bar Rekap PWP Tisu Per AM & Per AC -->
         <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
           <div class="glass-card rounded-3xl p-5">
-            <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
               <div>
                 <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Rekap PWP Tisu Per AM (Grafik Bar)</h3>
                 <p class="text-xs text-slate-500">Redemption (BILL TISSUE / BILL &gt;100K) &amp; %Sales Member (SALES MEMBER / SALES ALL)</p>
               </div>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700">AM</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <select id="sortChartPwpAm" onchange="onChartSortChange('pwpAm', this.value)" aria-label="Sort Grafik PWP Tisu Per AM" class="px-2.5 py-1 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white text-[11px] font-bold text-slate-700 outline-none focus:border-emerald-500">
+                  <option value="pwpRedeemPct:desc">Sort: Redemption (Tertinggi)</option>
+                  <option value="pwpSalesMemberPct:desc">Sort: %Sales Member (Tertinggi)</option>
+                  <option value="pwpRedeemPct:asc">Sort: Redemption (Terendah)</option>
+                  <option value="pwpSalesMemberPct:asc">Sort: %Sales Member (Terendah)</option>
+                  <option value="name:asc">Sort: Nama AM (A - Z)</option>
+                </select>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700">AM</span>
+              </div>
             </div>
             <div class="chart-box">
               <canvas id="chartPwpAm"></canvas>
@@ -737,12 +792,21 @@
           </div>
 
           <div class="glass-card rounded-3xl p-5">
-            <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
               <div>
                 <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Rekap PWP Tisu Per AC (Grafik Bar)</h3>
                 <p class="text-xs text-slate-500">Redemption (BILL TISSUE / BILL &gt;100K) &amp; %Sales Member (SALES MEMBER / SALES ALL)</p>
               </div>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-sky-50 text-sky-700">AC</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <select id="sortChartPwpAc" onchange="onChartSortChange('pwpAc', this.value)" aria-label="Sort Grafik PWP Tisu Per AC" class="px-2.5 py-1 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white text-[11px] font-bold text-slate-700 outline-none focus:border-sky-500">
+                  <option value="pwpRedeemPct:desc">Sort: Redemption (Tertinggi)</option>
+                  <option value="pwpSalesMemberPct:desc">Sort: %Sales Member (Tertinggi)</option>
+                  <option value="pwpRedeemPct:asc">Sort: Redemption (Terendah)</option>
+                  <option value="pwpSalesMemberPct:asc">Sort: %Sales Member (Terendah)</option>
+                  <option value="name:asc">Sort: Nama AC (A - Z)</option>
+                </select>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-sky-50 text-sky-700">AC</span>
+              </div>
             </div>
             <div class="chart-box">
               <canvas id="chartPwpAc"></canvas>
@@ -802,12 +866,20 @@
         <!-- Grafik Bar Achievement RPM Per AM & Per AC -->
         <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
           <div class="glass-card rounded-3xl p-5">
-            <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
               <div>
                 <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Rekap Achievement RPM Per AM (Grafik Bar)</h3>
                 <p class="text-xs text-slate-500">Dihitung dari Net Sales ACV (Col H) &divide; Net Sales Target (Col E)</p>
               </div>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-violet-50 text-violet-700">AM</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <select id="sortChartRpmAm" onchange="onChartSortChange('rpmAm', this.value)" aria-label="Sort Grafik RPM Per AM" class="px-2.5 py-1 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white text-[11px] font-bold text-slate-700 outline-none focus:border-violet-500">
+                  <option value="rpmAchPct:desc">Sort: Achievement RPM (Tertinggi)</option>
+                  <option value="rpmAchPct:asc">Sort: Achievement RPM (Terendah)</option>
+                  <option value="name:asc">Sort: Nama AM (A - Z)</option>
+                  <option value="name:desc">Sort: Nama AM (Z - A)</option>
+                </select>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-violet-50 text-violet-700">AM</span>
+              </div>
             </div>
             <div class="chart-box">
               <canvas id="chartRpmAm"></canvas>
@@ -815,12 +887,20 @@
           </div>
 
           <div class="glass-card rounded-3xl p-5">
-            <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
               <div>
                 <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Rekap Achievement RPM Per AC (Grafik Bar)</h3>
                 <p class="text-xs text-slate-500">Dihitung dari Net Sales ACV (Col H) &divide; Net Sales Target (Col E)</p>
               </div>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700">AC</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <select id="sortChartRpmAc" onchange="onChartSortChange('rpmAc', this.value)" aria-label="Sort Grafik RPM Per AC" class="px-2.5 py-1 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white text-[11px] font-bold text-slate-700 outline-none focus:border-indigo-500">
+                  <option value="rpmAchPct:desc">Sort: Achievement RPM (Tertinggi)</option>
+                  <option value="rpmAchPct:asc">Sort: Achievement RPM (Terendah)</option>
+                  <option value="name:asc">Sort: Nama AC (A - Z)</option>
+                  <option value="name:desc">Sort: Nama AC (Z - A)</option>
+                </select>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700">AC</span>
+              </div>
             </div>
             <div class="chart-box">
               <canvas id="chartRpmAc"></canvas>
@@ -908,64 +988,126 @@
         rpmStore: { key: 'weightedAchievement', dir: 'desc' },
         rpmRow: { key: 'weightedAchievement', dir: 'desc' }
       },
+      chartSortState: {
+        rekapanAm: 'total:desc',
+        rekapanAc: 'total:desc',
+        ttmAm: 'ttmAchPct:desc',
+        ttmAc: 'ttmAchPct:desc',
+        pwpAm: 'pwpRedeemPct:desc',
+        pwpAc: 'pwpRedeemPct:desc',
+        rpmAm: 'rpmAchPct:desc',
+        rpmAc: 'rpmAchPct:desc'
+      },
       charts: {}
     };
 
-    function safeStorageGet(storeType, key) {
+    // =====================================================================
+    // KOMUNIKASI API GOOGLE APPS SCRIPT (FETCH + FALLBACK JSONP)
+    // =====================================================================
+    async function callApi(action, params = {}) {
+      const url = new URL(WEB_APP_URL);
+      url.searchParams.set('action', action);
+      Object.keys(params).forEach(k => {
+        if (params[k] !== undefined && params[k] !== null && params[k] !== '') {
+          url.searchParams.set(k, String(params[k]));
+        }
+      });
+
       try {
-        const s = storeType === 'local' ? window.localStorage : window.sessionStorage;
-        return s ? s.getItem(key) : null;
+        const res = await fetch(url.toString(), {
+          method: 'GET',
+          redirect: 'follow'
+        });
+        if (res.ok) {
+          const text = await res.text();
+          return JSON.parse(text);
+        }
+      } catch (fetchErr) {
+        // Fallback otomatis ke JSONP jika CORS/redirect browser memblokir fetch
+      }
+
+      return jsonpRequest(url.toString());
+    }
+
+    function jsonpRequest(baseUrl) {
+      return new Promise((resolve, reject) => {
+        const cbName = '__gas_cb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+        const script = document.createElement('script');
+        const sep = baseUrl.includes('?') ? '&' : '?';
+        script.src = `${baseUrl}${sep}callback=${cbName}`;
+
+        const timeout = setTimeout(() => {
+          cleanup();
+          reject(new Error('Koneksi ke server Google Apps Script timeout. Pastikan Web App sudah di-deploy dengan akses Anyone.'));
+        }, 25000);
+
+        function cleanup() {
+          clearTimeout(timeout);
+          try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[cbName] = function (payload) {
+          cleanup();
+          resolve(payload);
+        };
+
+        script.onerror = function () {
+          cleanup();
+          reject(new Error('Gagal terhubung ke Web App URL. Periksa koneksi internet atau status deploy Apps Script.'));
+        };
+
+        document.head.appendChild(script);
+      });
+    }
+
+    // =====================================================================
+    // UTILITAS STORAGE, FORMATTER & TOAST
+    // =====================================================================
+    function safeStorageGet(type, key) {
+      try {
+        const store = type === 'session' ? window.sessionStorage : window.localStorage;
+        return store.getItem(key);
       } catch (e) {
         return null;
       }
     }
 
-    function safeStorageSet(storeType, key, val) {
+    function safeStorageSet(type, key, val) {
       try {
-        const s = storeType === 'local' ? window.localStorage : window.sessionStorage;
-        if (s) s.setItem(key, val);
-      } catch (e) {
-        // Abaikan jika diblokir browser
-      }
+        const store = type === 'session' ? window.sessionStorage : window.localStorage;
+        store.setItem(key, val);
+      } catch (e) {}
     }
 
-    function safeStorageRemove(storeType, key) {
+    function safeStorageRemove(type, key) {
       try {
-        const s = storeType === 'local' ? window.localStorage : window.sessionStorage;
-        if (s) s.removeItem(key);
-      } catch (e) {
-        // Abaikan
-      }
+        const store = type === 'session' ? window.sessionStorage : window.localStorage;
+        store.removeItem(key);
+      } catch (e) {}
     }
 
-    let toastTimeout = null;
-    function showToast(message, type = 'info') {
+    let toastTimer = null;
+    function showToast(msg, variant = 'info') {
       const banner = document.getElementById('toastBanner');
       const inner = document.getElementById('toastInner');
       const icon = document.getElementById('toastIcon');
-      const msg = document.getElementById('toastMessage');
-      if (!banner || !inner || !msg) return;
+      const text = document.getElementById('toastMessage');
+      if (!banner || !inner || !text) return;
 
       const styles = {
         info: 'bg-slate-900 text-white border-slate-700',
-        success: 'bg-emerald-950 text-emerald-100 border-emerald-700',
-        error: 'bg-rose-950 text-rose-100 border-rose-700',
-        warning: 'bg-amber-950 text-amber-100 border-amber-700'
+        success: 'bg-emerald-900 text-emerald-50 border-emerald-700',
+        error: 'bg-rose-900 text-rose-50 border-rose-700',
+        warn: 'bg-amber-900 text-amber-50 border-amber-700'
       };
-      const icons = {
-        info: '&#9432;',
-        success: '&#10003;',
-        error: '&#9888;',
-        warning: '&#9889;'
-      };
-
-      inner.className = `flex items-start gap-3 px-4 py-3 rounded-2xl shadow-xl border text-xs sm:text-sm font-medium ${styles[type] || styles.info}`;
-      if (icon) icon.innerHTML = icons[type] || icons.info;
-      msg.textContent = message;
+      inner.className = `flex items-start gap-3 px-4 py-3 rounded-2xl shadow-xl border text-xs sm:text-sm font-medium ${styles[variant] || styles.info}`;
+      icon.textContent = variant === 'success' ? '✓' : variant === 'error' ? '!' : '•';
+      text.textContent = msg;
       banner.classList.remove('hidden');
 
-      if (toastTimeout) clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(hideToast, 4200);
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, 4500);
     }
 
     function hideToast() {
@@ -973,17 +1115,21 @@
       if (banner) banner.classList.add('hidden');
     }
 
-    function normalizeCode(val) {
-      if (val === null || val === undefined) return '';
-      return String(val).replace(/\s+/g, '').trim().toUpperCase();
+    function toNum(v) {
+      if (v === null || v === undefined || v === '') return 0;
+      if (typeof v === 'number') return Number.isFinite(v) ? v : 0;
+      const cleaned = String(v).trim().replace(/%/g, '').replace(/,/g, '');
+      const n = Number(cleaned);
+      return Number.isFinite(n) ? n : 0;
     }
 
-    function toNum(val) {
-      if (val === null || val === undefined || val === '') return 0;
-      if (typeof val === 'number') return isFinite(val) ? val : 0;
-      const cleaned = String(val).trim().replace(/%/g, '').replace(/,/g, '');
-      const n = Number(cleaned);
-      return isFinite(n) ? n : 0;
+    function pctNumericValue(ratio) {
+      const n = toNum(ratio);
+      return n * 100;
+    }
+
+    function formatPct(ratio) {
+      return `${pctNumericValue(ratio).toFixed(2)}%`;
     }
 
     function formatInt(val) {
@@ -991,23 +1137,14 @@
     }
 
     function formatCurrency(val) {
-      return 'Rp ' + Math.round(toNum(val)).toLocaleString('id-ID');
-    }
-
-    function formatPct(ratioVal) {
-      const num = toNum(ratioVal);
-      // Jika nilai sudah dalam skala persen (> 2.5 misalnya 85.5), tampilkan langsung; jika rasio (0.855), kalikan 100
-      const pct = Math.abs(num) > 2.5 ? num : num * 100;
-      return pct.toFixed(2) + '%';
-    }
-
-    function pctNumericValue(ratioVal) {
-      const num = toNum(ratioVal);
-      return Math.abs(num) > 2.5 ? num : num * 100;
+      const n = toNum(val);
+      if (Math.abs(n) >= 1e9) return 'Rp ' + (n / 1e9).toFixed(2) + ' M';
+      if (Math.abs(n) >= 1e6) return 'Rp ' + (n / 1e6).toFixed(2) + ' Jt';
+      return 'Rp ' + Math.round(n).toLocaleString('id-ID');
     }
 
     function escapeHtml(str) {
-      return String(str || '')
+      return String(str ?? '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -1015,110 +1152,36 @@
         .replace(/'/g, '&#39;');
     }
 
-    function getAchBadgeClass(ratioVal) {
-      const pct = pctNumericValue(ratioVal);
+    function getAchBadgeClass(ratio) {
+      const pct = pctNumericValue(ratio);
       if (pct >= 100) return 'bg-emerald-100 text-emerald-800';
       if (pct >= 80) return 'bg-amber-100 text-amber-800';
       return 'bg-rose-100 text-rose-800';
     }
 
     // =====================================================================
-    // KOMUNIKASI BACKEND (FETCH + FALLBACK JSONP)
-    // =====================================================================
-    function requestJsonp(paramsObj, timeoutMs = 20000) {
-      return new Promise((resolve, reject) => {
-        const cbName = '__promoGasCb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
-        const script = document.createElement('script');
-        let settled = false;
-
-        const timer = setTimeout(() => {
-          if (settled) return;
-          settled = true;
-          cleanup();
-          reject(new Error('Waktu tunggu respons Google Apps Script habis.'));
-        }, timeoutMs);
-
-        function cleanup() {
-          clearTimeout(timer);
-          try {
-            delete window[cbName];
-          } catch (e) {
-            window[cbName] = undefined;
-          }
-          if (script && script.parentNode) {
-            script.parentNode.removeChild(script);
-          }
-        }
-
-        window[cbName] = function (data) {
-          if (settled) return;
-          settled = true;
-          cleanup();
-          resolve(data);
-        };
-
-        const query = new URLSearchParams(Object.assign({}, paramsObj, { callback: cbName }));
-        script.src = `${WEB_APP_URL}?${query.toString()}`;
-        script.onerror = function () {
-          if (settled) return;
-          settled = true;
-          cleanup();
-          reject(new Error('Gagal memuat skrip dari Web App URL. Pastikan akses Web App diatur ke Anyone.'));
-        };
-
-        document.body.appendChild(script);
-      });
-    }
-
-    async function callBackend(paramsObj, preferJsonpForLarge = false) {
-      if (!preferJsonpForLarge) {
-        try {
-          const query = new URLSearchParams(paramsObj);
-          const resp = await fetch(`${WEB_APP_URL}?${query.toString()}`, {
-            method: 'GET',
-            redirect: 'follow',
-            cache: 'no-store'
-          });
-          if (resp.ok) {
-            const text = await resp.text();
-            try {
-              return JSON.parse(text);
-            } catch (e) {
-              // Lanjut ke JSONP jika respons bukan JSON murni
-            }
-          }
-        } catch (err) {
-          // Fallback ke JSONP
-        }
-      }
-      return await requestJsonp(paramsObj);
-    }
-
-    // =====================================================================
-    // LOGIN & NIK AUTO-LOOKUP
+    // LOGIN & AUTO-LOOKUP NIK
     // =====================================================================
     function togglePasswordVisibility() {
-      const inp = document.getElementById('loginPass');
-      const lbl = document.getElementById('togglePassLabel');
-      if (!inp || !lbl) return;
-      if (inp.type === 'password') {
-        inp.type = 'text';
-        lbl.textContent = 'Sembunyikan';
+      const input = document.getElementById('loginPass');
+      const label = document.getElementById('togglePassLabel');
+      if (!input || !label) return;
+      if (input.type === 'password') {
+        input.type = 'text';
+        label.textContent = 'Sembunyi';
       } else {
-        inp.type = 'password';
-        lbl.textContent = 'Lihat';
+        input.type = 'password';
+        label.textContent = 'Lihat';
       }
     }
 
     function onNikInputChanged() {
-      const nikVal = document.getElementById('loginNik').value.trim();
+      const nikVal = String(document.getElementById('loginNik').value || '').trim();
       const nameEl = document.getElementById('loginNamaAuto');
       const badgeEl = document.getElementById('nikStatusBadge');
-      const boxEl = document.getElementById('nikNameBox');
-      const spinnerEl = document.getElementById('nikLookupSpinner');
-      const errBox = document.getElementById('loginErrorBox');
+      const spinner = document.getElementById('nikLookupSpinner');
+      const box = document.getElementById('nikNameBox');
 
-      if (errBox) errBox.classList.add('hidden');
       if (state.nikLookupTimer) clearTimeout(state.nikLookupTimer);
 
       if (!nikVal) {
@@ -1126,49 +1189,53 @@
         nameEl.className = 'text-sm font-bold text-slate-400';
         badgeEl.textContent = 'Belum Cek';
         badgeEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 text-slate-600';
-        boxEl.className = 'w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2 transition';
-        if (spinnerEl) spinnerEl.classList.add('hidden');
+        box.className = 'w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2 transition';
+        spinner.classList.add('hidden');
         return;
       }
 
-      if (spinnerEl) spinnerEl.classList.remove('hidden');
+      spinner.classList.remove('hidden');
       const seq = ++state.nikLookupSeq;
 
       state.nikLookupTimer = setTimeout(async () => {
         try {
-          const res = await callBackend({ action: 'lookupNik', nik: nikVal }, false);
+          const res = await callApi('lookupNik', { nik: nikVal });
           if (seq !== state.nikLookupSeq) return;
-          if (spinnerEl) spinnerEl.classList.add('hidden');
+          spinner.classList.add('hidden');
 
-          if (res && res.status === 'success' && res.found && res.nama) {
+          if (res && res.found && res.nama) {
             nameEl.textContent = res.nama;
             nameEl.className = 'text-sm font-extrabold text-emerald-800';
-            badgeEl.textContent = 'Terverifikasi';
+            badgeEl.textContent = 'Terdaftar';
             badgeEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800';
-            boxEl.className = 'w-full px-4 py-3 rounded-2xl border border-emerald-300 bg-emerald-50/70 flex items-center justify-between gap-2 transition';
+            box.className = 'w-full px-4 py-3 rounded-2xl border border-emerald-300 bg-emerald-50/60 flex items-center justify-between gap-2 transition';
           } else {
-            nameEl.textContent = 'NIK tidak ditemukan di sheet user account';
-            nameEl.className = 'text-sm font-semibold text-rose-600';
-            badgeEl.textContent = 'Tidak Ditemukan';
+            nameEl.textContent = 'NIK tidak ditemukan';
+            nameEl.className = 'text-sm font-bold text-rose-600';
+            badgeEl.textContent = 'Tidak Valid';
             badgeEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700';
-            boxEl.className = 'w-full px-4 py-3 rounded-2xl border border-rose-200 bg-rose-50/50 flex items-center justify-between gap-2 transition';
+            box.className = 'w-full px-4 py-3 rounded-2xl border border-rose-200 bg-rose-50/50 flex items-center justify-between gap-2 transition';
           }
         } catch (err) {
-          if (spinnerEl) spinnerEl.classList.add('hidden');
-          nameEl.textContent = 'Gagal mengecek NIK (cek koneksi Web App)';
-          nameEl.className = 'text-xs font-semibold text-amber-700';
-          badgeEl.textContent = 'Error';
+          if (seq !== state.nikLookupSeq) return;
+          spinner.classList.add('hidden');
+          nameEl.textContent = 'Gagal memeriksa NIK';
+          nameEl.className = 'text-sm font-bold text-amber-700';
+          badgeEl.textContent = 'Offline';
           badgeEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800';
         }
-      }, 320);
+      }, 350);
     }
 
     async function handleLoginSubmit(event) {
-      event.preventDefault();
-      const nik = document.getElementById('loginNik').value.trim();
-      const pass = document.getElementById('loginPass').value;
+      if (event) event.preventDefault();
+      const nik = String(document.getElementById('loginNik').value || '').trim();
+      const pass = String(document.getElementById('loginPass').value || '').trim();
       const errBox = document.getElementById('loginErrorBox');
       const btn = document.getElementById('btnLoginSubmit');
+
+      errBox.classList.add('hidden');
+      errBox.textContent = '';
 
       if (!nik || !pass) {
         errBox.textContent = 'NIK dan Password wajib diisi.';
@@ -1176,155 +1243,167 @@
         return;
       }
 
-      errBox.classList.add('hidden');
       btn.disabled = true;
+      const originalBtnHtml = btn.innerHTML;
       btn.innerHTML = '<span>Memverifikasi &amp; Memuat Data...</span>';
 
       try {
-        const res = await callBackend({ action: 'login', nik: nik, pass: pass }, true);
+        const res = await callApi('login', { nik: nik, pass: pass });
         if (!res || res.status !== 'success') {
-          errBox.textContent = (res && res.message) ? res.message : 'NIK atau Password tidak sesuai.';
-          errBox.classList.remove('hidden');
-          btn.disabled = false;
-          btn.innerHTML = '<span>Masuk ke Dashboard</span>';
-          return;
+          throw new Error((res && res.message) ? res.message : 'NIK atau Password tidak sesuai.');
         }
 
-        state.user = res.user || { nik: nik, nama: document.getElementById('loginNamaAuto').textContent };
+        state.user = res.user || { nik: nik, nama: document.getElementById('loginNamaAuto').textContent || nik };
         safeStorageSet('session', STORAGE_KEYS.SESSION, JSON.stringify(state.user));
 
         if (res.data) {
           state.rawData = res.data;
-          safeStorageSet('local', STORAGE_KEYS.DATA_CACHE, JSON.stringify({
-            savedAt: Date.now(),
-            data: res.data
-          }));
-        } else {
-          const allRes = await callBackend({ action: 'getAllData' }, true);
-          if (allRes && allRes.status === 'success' && allRes.data) {
-            state.rawData = allRes.data;
-            safeStorageSet('local', STORAGE_KEYS.DATA_CACHE, JSON.stringify({
-              savedAt: Date.now(),
-              data: allRes.data
-            }));
-          }
+          safeStorageSet('local', STORAGE_KEYS.DATA_CACHE, JSON.stringify(res.data));
         }
 
         enterDashboard();
         showToast(`Selamat datang, ${state.user.nama}!`, 'success');
       } catch (err) {
-        errBox.textContent = 'Gagal login: ' + (err && err.message ? err.message : String(err));
+        errBox.textContent = err && err.message ? err.message : 'Gagal masuk ke dashboard.';
         errBox.classList.remove('hidden');
       } finally {
         btn.disabled = false;
-        btn.innerHTML = '<span>Masuk ke Dashboard</span>';
+        btn.innerHTML = originalBtnHtml;
       }
-    }
-
-    function handleLogout() {
-      state.user = null;
-      safeStorageRemove('session', STORAGE_KEYS.SESSION);
-      closeSidebar();
-      document.getElementById('dashboardScreen').classList.add('hidden');
-      document.getElementById('loginScreen').classList.remove('hidden');
-      document.getElementById('loginPass').value = '';
-      showToast('Anda telah keluar dari sesi dashboard.', 'info');
     }
 
     async function prefetchDataSilent() {
       try {
-        showToast('Melakukan preload data ke cache browser...', 'info');
-        const res = await callBackend({ action: 'getAllData' }, true);
+        showToast('Memuat cache data dari Spreadsheet...', 'info');
+        const res = await callApi('getAllData', {});
         if (res && res.status === 'success' && res.data) {
           state.rawData = res.data;
-          safeStorageSet('local', STORAGE_KEYS.DATA_CACHE, JSON.stringify({
-            savedAt: Date.now(),
-            data: res.data
-          }));
-          showToast('Data berhasil di-preload dan siap digunakan.', 'success');
+          safeStorageSet('local', STORAGE_KEYS.DATA_CACHE, JSON.stringify(res.data));
+          showToast('Preload data berhasil! Silakan login.', 'success');
         }
       } catch (e) {
-        showToast('Preload belum berhasil, silakan login langsung.', 'warning');
+        showToast('Preload gagal: ' + (e.message || e), 'error');
       }
     }
 
-    function enterDashboard() {
+    function handleLogout() {
+      safeStorageRemove('session', STORAGE_KEYS.SESSION);
+      state.user = null;
+      document.getElementById('dashboardScreen').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+      document.getElementById('loginPass').value = '';
+      showToast('Anda telah keluar dari dashboard.', 'info');
+    }
+
+    // =====================================================================
+    // INISIALISASI DASHBOARD, SIDEBAR & DATA
+    // =====================================================================
+    async function enterDashboard() {
       document.getElementById('loginScreen').classList.add('hidden');
       document.getElementById('dashboardScreen').classList.remove('hidden');
 
-      const nama = (state.user && state.user.nama) ? state.user.nama : 'Analis Ritel';
-      const nik = (state.user && state.user.nik) ? state.user.nik : '-';
-
-      document.getElementById('headerUserName').textContent = nama;
-      document.getElementById('headerUserNik').textContent = `NIK: ${nik}`;
-      document.getElementById('drawerUserName').textContent = nama;
-      document.getElementById('drawerUserNik').textContent = `NIK: ${nik}`;
+      const userName = (state.user && state.user.nama) ? state.user.nama : '-';
+      const userNik = (state.user && state.user.nik) ? state.user.nik : '-';
+      document.getElementById('headerUserName').textContent = userName;
+      document.getElementById('headerUserNik').textContent = `NIK: ${userNik}`;
+      document.getElementById('drawerUserName').textContent = userName;
+      document.getElementById('drawerUserNik').textContent = `NIK: ${userNik}`;
 
       if (!state.rawData) {
-        const cachedRaw = safeStorageGet('local', STORAGE_KEYS.DATA_CACHE);
-        if (cachedRaw) {
-          try {
-            const parsed = JSON.parse(cachedRaw);
-            if (parsed && parsed.data) state.rawData = parsed.data;
-          } catch (e) {}
+        const cached = safeStorageGet('local', STORAGE_KEYS.DATA_CACHE);
+        if (cached) {
+          try { state.rawData = JSON.parse(cached); } catch (e) {}
         }
       }
 
       if (state.rawData) {
-        populateFilterOptions();
-        selectMenu(state.activeMenu);
-        renderAllActiveViews();
+        applyPayloadToUI(state.rawData);
       } else {
-        refreshDashboardData(false);
+        await refreshDashboardData(false);
       }
     }
 
     async function refreshDashboardData(forceClearCache = false) {
       const icon = document.getElementById('refreshIcon');
       if (icon) icon.classList.add('animate-spin');
-
       try {
-        const actionName = forceClearCache ? 'clearCache' : 'getAllData';
-        const res = await callBackend({ action: actionName, refresh: 'true' }, true);
+        const action = forceClearCache ? 'clearCache' : 'getAllData';
+        const res = await callApi(action, forceClearCache ? { refresh: 'true' } : {});
         if (!res || res.status !== 'success' || !res.data) {
-          throw new Error((res && res.message) ? res.message : 'Data tidak diterima dari backend.');
+          throw new Error((res && res.message) ? res.message : 'Data dashboard kosong.');
         }
         state.rawData = res.data;
-        safeStorageSet('local', STORAGE_KEYS.DATA_CACHE, JSON.stringify({
-          savedAt: Date.now(),
-          data: res.data
-        }));
-        populateFilterOptions();
-        renderAllActiveViews();
-        showToast(forceClearCache ? 'Data segar berhasil disinkronkan dari Spreadsheet.' : 'Data dashboard berhasil dimuat.', 'success');
+        safeStorageSet('local', STORAGE_KEYS.DATA_CACHE, JSON.stringify(res.data));
+        applyPayloadToUI(res.data);
+        if (forceClearCache) {
+          showToast('Data terbaru berhasil disinkronkan.', 'success');
+        }
       } catch (err) {
-        showToast('Gagal memuat data: ' + (err && err.message ? err.message : String(err)), 'error');
+        showToast('Gagal memuat data: ' + (err.message || err), 'error');
       } finally {
         if (icon) icon.classList.remove('animate-spin');
       }
     }
 
-    // =====================================================================
-    // NAVIGASI DRAWER & 4 MENU
-    // =====================================================================
-    const MENU_META = {
-      rekapan: {
-        badge: 'Menu 1 \u2022 Rekapan Keseluruhan',
-        title: 'Rekapan Keseluruhan Program Promosi (TTM, PWP Tisu & RPM)'
-      },
-      ttm: {
-        badge: 'Menu 2 \u2022 Menu TTM',
-        title: 'Monitoring Program TTM (AM, AC, Item N\u2013AH & Redemption)'
-      },
-      pwp: {
-        badge: 'Menu 3 \u2022 Menu PWP Tisu',
-        title: 'Monitoring Program PWP Tisu (Redemption & %Sales Member)'
-      },
-      rpm: {
-        badge: 'Menu 4 \u2022 Menu RPM',
-        title: 'Monitoring Program RPM (Achievement AM, AC & Per Toko)'
+    function applyPayloadToUI(data) {
+      const periode = (data.meta && data.meta.periode) ? data.meta.periode : '-';
+      document.getElementById('periodeHeaderBadge').textContent = `Periode: ${periode}`;
+      if (data.generatedAt) {
+        const dt = new Date(data.generatedAt);
+        document.getElementById('lastSyncText').textContent = `Sync: ${dt.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}`;
       }
-    };
+
+      populateFilterDropdowns(data);
+      selectMenu(state.activeMenu || 'rekapan');
+    }
+
+    function populateFilterDropdowns(data) {
+      const amSelect = document.getElementById('filterAm');
+      const acSelect = document.getElementById('filterAc');
+      const rpmProdSelect = document.getElementById('filterRpmProduk');
+
+      const prevAm = amSelect.value || 'ALL';
+      const prevAc = acSelect.value || 'ALL';
+      const prevProd = rpmProdSelect ? (rpmProdSelect.value || 'ALL') : 'ALL';
+
+      const amList = (data.filters && Array.isArray(data.filters.amList)) ? data.filters.amList : [];
+      amSelect.innerHTML = `<option value="ALL">Semua AM (${amList.length})</option>` +
+        amList.map(am => `<option value="${escapeHtml(am)}">${escapeHtml(am)}</option>`).join('');
+      if (amList.includes(prevAm)) amSelect.value = prevAm;
+
+      updateAcOptionsForSelectedAm(prevAc);
+
+      if (rpmProdSelect) {
+        const prodList = (data.filters && Array.isArray(data.filters.produkRpmList)) ? data.filters.produkRpmList : [];
+        rpmProdSelect.innerHTML = `<option value="ALL">Semua Produk (${prodList.length})</option>` +
+          prodList.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+        if (prodList.includes(prevProd)) rpmProdSelect.value = prevProd;
+      }
+    }
+
+    function updateAcOptionsForSelectedAm(preferredAc = 'ALL') {
+      if (!state.rawData) return;
+      const selectedAm = document.getElementById('filterAm').value || 'ALL';
+      const acSelect = document.getElementById('filterAc');
+      const struktur = Array.isArray(state.rawData.struktur) ? state.rawData.struktur : [];
+
+      const acSet = new Set();
+      struktur.forEach(s => {
+        if (selectedAm === 'ALL' || s.am === selectedAm) {
+          if (s.ac && s.ac !== 'TANPA AC') acSet.add(s.ac);
+        }
+      });
+
+      const acList = Array.from(acSet).sort();
+      acSelect.innerHTML = `<option value="ALL">Semua AC (${acList.length})</option>` +
+        acList.map(ac => `<option value="${escapeHtml(ac)}">${escapeHtml(ac)}</option>`).join('');
+
+      if (acList.includes(preferredAc)) {
+        acSelect.value = preferredAc;
+      } else {
+        acSelect.value = 'ALL';
+      }
+    }
 
     function openSidebar() {
       document.getElementById('sidebarOverlay').classList.remove('hidden');
@@ -1337,126 +1416,47 @@
     }
 
     function selectMenu(menuKey) {
-      if (!MENU_META[menuKey]) menuKey = 'rekapan';
       state.activeMenu = menuKey;
+      closeSidebar();
 
-      const meta = MENU_META[menuKey];
-      document.getElementById('activeMenuBadge').textContent = meta.badge;
-      document.getElementById('activeMenuTitle').textContent = meta.title;
+      const metaMap = {
+        rekapan: { badge: 'Menu 1 • Rekapan Keseluruhan', title: 'Rekapan Keseluruhan Program Promosi' },
+        ttm: { badge: 'Menu 2 • Program TTM', title: 'Monitoring Promo Tebus Murah (TTM)' },
+        pwp: { badge: 'Menu 3 • Program PWP Tisu', title: 'Monitoring PWP Tisu & %Sales Member' },
+        rpm: { badge: 'Menu 4 • Program RPM', title: 'Monitoring Pencapaian RPM (AM, AC, Toko & Produk)' }
+      };
+
+      const info = metaMap[menuKey] || metaMap.rekapan;
+      document.getElementById('activeMenuBadge').textContent = info.badge;
+      document.getElementById('activeMenuTitle').textContent = info.title;
 
       document.querySelectorAll('.menu-view').forEach(sec => {
         sec.classList.toggle('hidden', sec.id !== `view-${menuKey}`);
       });
 
       document.querySelectorAll('.nav-menu-btn').forEach(btn => {
-        const isAct = btn.getAttribute('data-menu') === menuKey;
-        btn.className = isAct
-          ? 'nav-menu-btn w-full text-left px-4 py-3 rounded-2xl flex items-center gap-3 text-sm font-extrabold transition bg-indigo-50 text-indigo-800 border border-indigo-200'
-          : 'nav-menu-btn w-full text-left px-4 py-3 rounded-2xl flex items-center gap-3 text-sm font-bold transition text-slate-700 hover:bg-slate-100 border border-transparent';
+        const active = btn.dataset.menu === menuKey;
+        btn.className = active
+          ? 'nav-menu-btn w-full text-left px-4 py-3 rounded-2xl flex items-center gap-3 text-sm font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200 transition'
+          : 'nav-menu-btn w-full text-left px-4 py-3 rounded-2xl flex items-center gap-3 text-sm font-bold text-slate-700 hover:bg-slate-50 transition';
       });
 
       document.querySelectorAll('.quick-tab-btn').forEach(btn => {
-        const isAct = btn.getAttribute('data-menu') === menuKey;
-        btn.className = isAct
-          ? 'quick-tab-btn px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold border transition text-center bg-gradient-to-r from-indigo-600 to-emerald-600 text-white border-transparent shadow-md'
-          : 'quick-tab-btn px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold border transition text-center bg-white text-slate-700 border-slate-200 hover:bg-slate-50';
+        const active = btn.dataset.menu === menuKey;
+        btn.className = active
+          ? 'quick-tab-btn px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold border border-indigo-600 bg-indigo-600 text-white shadow-sm transition text-center'
+          : 'quick-tab-btn px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition text-center';
       });
 
-      closeSidebar();
       renderAllActiveViews();
     }
 
     // =====================================================================
-    // FILTER DROPDOWN AM, AC & PENCARIAN KODE/NAMA TOKO + PENGUNCIAN STRUKTUR
+    // FILTERING & AGREGASI GRUP (AM / AC / TOKO)
     // =====================================================================
-    function populateFilterOptions() {
-      const d = state.rawData;
-      if (!d) return;
-
-      const amSel = document.getElementById('filterAm');
-      const acSel = document.getElementById('filterAc');
-      const prodSel = document.getElementById('filterRpmProduk');
-
-      const prevAm = amSel.value || 'ALL';
-      const prevAc = acSel.value || 'ALL';
-      const prevProd = prodSel ? (prodSel.value || 'ALL') : 'ALL';
-
-      const struktur = Array.isArray(d.struktur) ? d.struktur : [];
-      const amSet = new Set((d.filters && Array.isArray(d.filters.amList)) ? d.filters.amList : []);
-      const acSet = new Set((d.filters && Array.isArray(d.filters.acList)) ? d.filters.acList : []);
-
-      struktur.forEach(st => {
-        if (st.am && st.am !== 'TANPA AM') amSet.add(st.am);
-        if (st.ac && st.ac !== 'TANPA AC') acSet.add(st.ac);
-      });
-
-      const amList = Array.from(amSet).sort();
-      const acList = Array.from(acSet).sort();
-
-      amSel.innerHTML = '<option value="ALL">Semua AM</option>' +
-        amList.map(am => `<option value="${escapeHtml(am)}">${escapeHtml(am)}</option>`).join('');
-      if (Array.from(amSel.options).some(o => o.value === prevAm)) {
-        amSel.value = prevAm;
-      }
-
-      syncAcOptionsWithAm(prevAc);
-
-      if (prodSel) {
-        const prodSet = new Set((d.filters && Array.isArray(d.filters.produkRpmList)) ? d.filters.produkRpmList : []);
-        if (d.rpm && Array.isArray(d.rpm.rows)) {
-          d.rpm.rows.forEach(r => { if (r.produk) prodSet.add(r.produk); });
-        }
-        const prodList = Array.from(prodSet).sort();
-        prodSel.innerHTML = '<option value="ALL">Semua Produk / Kolom J</option>' +
-          prodList.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
-        if (Array.from(prodSel.options).some(o => o.value === prevProd)) {
-          prodSel.value = prevProd;
-        }
-      }
-
-      const periodeText = (d.meta && d.meta.periode) ? d.meta.periode : '-';
-      document.getElementById('periodeHeaderBadge').textContent = `Periode: ${periodeText}`;
-      if (d.generatedAt) {
-        const dt = new Date(d.generatedAt);
-        if (!isNaN(dt.getTime())) {
-          document.getElementById('lastSyncText').textContent = `Sync: ${dt.toLocaleTimeString('id-ID')}`;
-        }
-      }
-    }
-
-    function syncAcOptionsWithAm(desiredAc = null) {
-      const d = state.rawData;
-      const amVal = document.getElementById('filterAm').value;
-      const acSel = document.getElementById('filterAc');
-      const targetAc = desiredAc !== null ? desiredAc : (acSel.value || 'ALL');
-
-      const struktur = (d && Array.isArray(d.struktur)) ? d.struktur : [];
-      const validAcSet = new Set();
-
-      struktur.forEach(st => {
-        if (!st.ac || st.ac === 'TANPA AC') return;
-        if (amVal === 'ALL' || st.am === amVal) {
-          validAcSet.add(st.ac);
-        }
-      });
-
-      if (!validAcSet.size && d && d.filters && Array.isArray(d.filters.acList)) {
-        d.filters.acList.forEach(ac => validAcSet.add(ac));
-      }
-
-      const sortedAc = Array.from(validAcSet).sort();
-      acSel.innerHTML = '<option value="ALL">Semua AC</option>' +
-        sortedAc.map(ac => `<option value="${escapeHtml(ac)}">${escapeHtml(ac)}</option>`).join('');
-
-      if (Array.from(acSel.options).some(o => o.value === targetAc)) {
-        acSel.value = targetAc;
-      } else {
-        acSel.value = 'ALL';
-      }
-    }
-
     function onFilterChange() {
-      syncAcOptionsWithAm();
+      const currentAc = document.getElementById('filterAc').value || 'ALL';
+      updateAcOptionsForSelectedAm(currentAc);
       renderAllActiveViews();
     }
 
@@ -1467,7 +1467,7 @@
 
     function resetAllFilters() {
       document.getElementById('filterAm').value = 'ALL';
-      syncAcOptionsWithAm('ALL');
+      updateAcOptionsForSelectedAm('ALL');
       document.getElementById('searchStoreInput').value = '';
       const prodSel = document.getElementById('filterRpmProduk');
       if (prodSel) prodSel.value = 'ALL';
@@ -1475,319 +1475,79 @@
     }
 
     function getFilteredDataset() {
-      const d = state.rawData;
-      if (!d) {
-        return {
-          masterStores: [],
-          ttmStores: [],
-          ttmItemsSummary: [],
-          pwpStores: [],
-          rpmRows: [],
-          rpmPerStore: [],
-          rpmPerProduct: []
-        };
-      }
+      const data = state.rawData || {};
+      const selAm = document.getElementById('filterAm').value || 'ALL';
+      const selAc = document.getElementById('filterAc').value || 'ALL';
+      const q = String(document.getElementById('searchStoreInput').value || '').trim().toUpperCase();
 
-      const selectedAm = document.getElementById('filterAm').value || 'ALL';
-      const selectedAc = document.getElementById('filterAc').value || 'ALL';
-      const query = String(document.getElementById('searchStoreInput').value || '').trim().toLowerCase();
-
-      const strukturArr = Array.isArray(d.struktur) ? d.struktur : [];
-      const masterMap = {};
-      strukturArr.forEach(st => {
-        const kd = normalizeCode(st.kdStore);
-        if (kd) {
-          masterMap[kd] = {
-            kdStore: kd,
-            namaStore: String(st.namaStore || '').trim(),
-            ac: String(st.ac || 'TANPA AC').trim(),
-            am: String(st.am || 'TANPA AM').trim()
-          };
+      const matchRow = (am, ac, kd, nama) => {
+        if (selAm !== 'ALL' && am !== selAm) return false;
+        if (selAc !== 'ALL' && ac !== selAc) return false;
+        if (q) {
+          const codeMatch = String(kd || '').toUpperCase().includes(q);
+          const nameMatch = String(nama || '').toUpperCase().includes(q);
+          if (!codeMatch && !nameMatch) return false;
         }
-      });
+        return true;
+      };
 
-      function resolveAndMatchStore(rawCode, rawName, rawAc, rawAm) {
-        const kd = normalizeCode(rawCode);
-        const master = kd ? masterMap[kd] : null;
-        const nama = master ? master.namaStore : String(rawName || '').trim();
-        const ac = master ? master.ac : String(rawAc || 'TANPA AC').trim();
-        const am = master ? master.am : String(rawAm || 'TANPA AM').trim();
+      const masterStores = (data.struktur || []).filter(s => matchRow(s.am, s.ac, s.kdStore, s.namaStore));
+      const ttmStores = ((data.ttm && data.ttm.stores) || []).filter(s => matchRow(s.am, s.ac, s.kdToko, s.namaToko));
+      const pwpStores = ((data.pwpTisu && data.pwpTisu.stores) || []).filter(s => matchRow(s.am, s.ac, s.kdStore, s.namaStore));
+      const rpmRows = ((data.rpm && data.rpm.rows) || []).filter(r => matchRow(r.am, r.ac, r.kdToko, r.namaToko));
+      const rpmPerStore = ((data.rpm && data.rpm.perToko) || []).filter(s => matchRow(s.am, s.ac, s.kdToko, s.namaToko));
 
-        if (selectedAm !== 'ALL' && am !== selectedAm) return null;
-        if (selectedAc !== 'ALL' && ac !== selectedAc) return null;
-
-        if (query) {
-          const hayCode = kd.toLowerCase();
-          const hayName = nama.toLowerCase();
-          if (!hayCode.includes(query) && !hayName.includes(query)) {
-            return null;
-          }
-        }
-
-        return {
-          kdStore: kd,
-          namaStore: nama,
-          ac: ac,
-          am: am,
-          terkunci: Boolean(master)
-        };
-      }
-
-      const filteredMasterStores = strukturArr
-        .map(st => resolveAndMatchStore(st.kdStore, st.namaStore, st.ac, st.am))
-        .filter(Boolean);
-
-      // TTM Stores
-      const rawTtmStores = (d.ttm && Array.isArray(d.ttm.stores)) ? d.ttm.stores : [];
-      const ttmStores = [];
-      rawTtmStores.forEach(s => {
-        const info = resolveAndMatchStore(s.kdToko || s.kdStore, s.namaToko || s.namaStore, s.ac, s.am);
-        if (!info) return;
-        const bill50k = toNum(s.billLebih50k);
-        const billTtm = toNum(s.billTtm);
-        const targetRedeem = toNum(s.targetRedeem);
-        const actualRedeem = toNum(s.actualRedeem);
-        const redeemPct = bill50k > 0 ? (billTtm / bill50k) : toNum(s.redemptionRate);
-        const achPct = targetRedeem > 0 ? (actualRedeem / targetRedeem) : toNum(s.achievementRedeem);
-
-        ttmStores.push(Object.assign({}, s, {
-          kdToko: info.kdStore,
-          namaToko: info.namaStore,
-          ac: info.ac,
-          am: info.am,
-          billLebih50k: bill50k,
-          billTtm: billTtm,
-          targetRedeem: targetRedeem,
-          actualRedeem: actualRedeem,
-          redemptionRate: redeemPct,
-          achievementRedeem: achPct
-        }));
-      });
-
-      // Hitung ulang performa per item TTM dari store yang terfilter: Struk Produk / Bill >50K
-      const itemsCatalog = (d.ttm && Array.isArray(d.ttm.itemsCatalog)) ? d.ttm.itemsCatalog : [];
-      const totalBill50kFiltered = ttmStores.reduce((sum, st) => sum + toNum(st.billLebih50k), 0);
-      const ttmItemsSummary = itemsCatalog.map(cat => {
+      // Hitung ulang ringkasan per item TTM dari toko terfilter
+      const catalog = (data.ttm && data.ttm.itemsCatalog) || [];
+      const totalBill50kFiltered = ttmStores.reduce((acc, st) => acc + toNum(st.billLebih50k), 0);
+      const ttmItemsSummary = catalog.map(metaItem => {
         let totalStruk = 0;
         let totalNominalTebus = 0;
         ttmStores.forEach(st => {
-          const itemObj = st.items ? st.items[cat.itemName] : null;
-          const strukVal = itemObj ? toNum(itemObj.struk) : 0;
-          const hargaVal = itemObj ? toNum(itemObj.hargaTebus) : toNum(cat.hargaTebus);
-          totalStruk += strukVal;
-          totalNominalTebus += strukVal * hargaVal;
+          const d = st.items && st.items[metaItem.itemName];
+          if (d) {
+            totalStruk += toNum(d.struk);
+            totalNominalTebus += toNum(d.nominalTebus);
+          }
         });
-        const itemRedeemRatio = totalBill50kFiltered > 0 ? (totalStruk / totalBill50kFiltered) : 0;
         return {
-          itemName: cat.itemName,
-          hargaTebus: toNum(cat.hargaTebus),
+          itemName: metaItem.itemName,
+          hargaTebus: toNum(metaItem.hargaTebus),
           totalStruk: totalStruk,
           totalBill50k: totalBill50kFiltered,
-          totalNominalTebus: totalNominalTebus,
-          itemRedeemRatio: itemRedeemRatio
+          itemRedeemRatio: totalBill50kFiltered > 0 ? (totalStruk / totalBill50kFiltered) : 0,
+          totalNominalTebus: totalNominalTebus
         };
       });
 
-      // PWP Tisu Stores (kunci kode toko kolom A baris 7+ dengan master struktur)
-      const rawPwpStores = (d.pwpTisu && Array.isArray(d.pwpTisu.stores)) ? d.pwpTisu.stores : [];
-      const pwpStores = [];
-      rawPwpStores.forEach(s => {
-        const info = resolveAndMatchStore(s.kdStore || s.kdToko, s.namaStore || s.namaToko, s.ac, s.am);
-        if (!info) return;
-
-        const bill100k = toNum(s.billLebih100k);
-        const billTissue = toNum(s.billTissue);
-        const colERedeem = toNum(s.colERedeem !== undefined ? s.colERedeem : s.redemptionPct);
-        const redeemPct = bill100k > 0 ? (billTissue / bill100k) : colERedeem;
-
-        const salesAll = toNum(s.salesAll);
-        const salesMember = toNum(s.salesMember);
-        const salesMemberPct = salesAll > 0 ? (salesMember / salesAll) : toNum(s.salesMemberPct);
-
-        pwpStores.push(Object.assign({}, s, {
-          kdStore: info.kdStore,
-          namaStore: info.namaStore,
-          ac: info.ac,
-          am: info.am,
-          billLebih100k: bill100k,
-          billTissue: billTissue,
-          colERedeem: colERedeem,
-          redemptionPct: redeemPct,
-          salesAll: salesAll,
-          salesMember: salesMember,
-          salesMemberPct: salesMemberPct,
-          stokTisu: toNum(s.stokTisu)
-        }));
-      });
-
-      // RPM Rows & Per Toko (Achievement = Net Sales ACV / Net Sales Target)
-      const rawRpmRows = (d.rpm && Array.isArray(d.rpm.rows)) ? d.rpm.rows : [];
-      const rpmRows = [];
-      const rpmStoreMap = {};
-      const rpmProdMap = {};
-
-      rawRpmRows.forEach(r => {
-        const info = resolveAndMatchStore(r.kdToko || r.kdStore, r.namaToko || r.namaStore, r.ac, r.am);
-        if (!info) return;
-
-        const strukTarget = toNum(r.strukTarget);
-        const qtyTarget = toNum(r.qtyTarget);
-        const netSalesTarget = toNum(r.netSalesTarget);
-        const strukAcv = toNum(r.strukAcv);
-        const qtyAcv = toNum(r.qtyAcv);
-        const netSalesAcv = toNum(r.netSalesAcv);
-        const stok = toNum(r.stok);
-        const produk = String(r.produk || 'UMUM').trim() || 'UMUM';
-
-        const achStruk = strukTarget > 0 ? (strukAcv / strukTarget) : 0;
-        const achQty = qtyTarget > 0 ? (qtyAcv / qtyTarget) : 0;
-        const achNetSales = netSalesTarget > 0 ? (netSalesAcv / netSalesTarget) : 0;
-        const weightedAchievement = (0.50 * achStruk) + (0.30 * achQty) + (0.20 * achNetSales);
-
-        const rowClean = Object.assign({}, r, {
-          kdToko: info.kdStore,
-          namaToko: info.namaStore,
-          ac: info.ac,
-          am: info.am,
-          produk: produk,
-          strukTarget: strukTarget,
-          qtyTarget: qtyTarget,
-          netSalesTarget: netSalesTarget,
-          strukAcv: strukAcv,
-          qtyAcv: qtyAcv,
-          netSalesAcv: netSalesAcv,
-          stok: stok,
-          achStruk: achStruk,
-          achQty: achQty,
-          achNetSales: achNetSales,
-          achievementRpm: achNetSales,
-          weightedAchievement: weightedAchievement
-        });
-
-        rpmRows.push(rowClean);
-
-        if (!rpmStoreMap[info.kdStore]) {
-          rpmStoreMap[info.kdStore] = {
-            kdToko: info.kdStore,
-            namaToko: info.namaStore,
-            ac: info.ac,
-            am: info.am,
-            strukTarget: 0,
-            qtyTarget: 0,
-            netSalesTarget: 0,
-            strukAcv: 0,
-            qtyAcv: 0,
-            netSalesAcv: 0,
-            stok: 0,
-            produkSet: new Set()
-          };
+      // Hitung ulang ringkasan per produk RPM dari baris terfilter
+      const prodMap = {};
+      rpmRows.forEach(r => {
+        if (!prodMap[r.produk]) {
+          prodMap[r.produk] = { produk: r.produk, netSalesTarget: 0, netSalesAcv: 0, stok: 0 };
         }
-        const stAgg = rpmStoreMap[info.kdStore];
-        stAgg.strukTarget += strukTarget;
-        stAgg.qtyTarget += qtyTarget;
-        stAgg.netSalesTarget += netSalesTarget;
-        stAgg.strukAcv += strukAcv;
-        stAgg.qtyAcv += qtyAcv;
-        stAgg.netSalesAcv += netSalesAcv;
-        stAgg.stok += stok;
-        stAgg.produkSet.add(produk);
-
-        if (!rpmProdMap[produk]) {
-          rpmProdMap[produk] = {
-            produk: produk,
-            strukTarget: 0,
-            qtyTarget: 0,
-            netSalesTarget: 0,
-            strukAcv: 0,
-            qtyAcv: 0,
-            netSalesAcv: 0,
-            stok: 0,
-            tokoSet: new Set()
-          };
-        }
-        const pAgg = rpmProdMap[produk];
-        pAgg.strukTarget += strukTarget;
-        pAgg.qtyTarget += qtyTarget;
-        pAgg.netSalesTarget += netSalesTarget;
-        pAgg.strukAcv += strukAcv;
-        pAgg.qtyAcv += qtyAcv;
-        pAgg.netSalesAcv += netSalesAcv;
-        pAgg.stok += stok;
-        pAgg.tokoSet.add(info.kdStore);
+        prodMap[r.produk].netSalesTarget += toNum(r.netSalesTarget);
+        prodMap[r.produk].netSalesAcv += toNum(r.netSalesAcv);
+        prodMap[r.produk].stok += toNum(r.stok);
       });
+      const rpmPerProduct = Object.values(prodMap).map(p => ({
+        ...p,
+        achNetSales: p.netSalesTarget > 0 ? (p.netSalesAcv / p.netSalesTarget) : 0
+      }));
 
-      const rpmPerStore = Object.keys(rpmStoreMap).map(kd => {
-        const s = rpmStoreMap[kd];
-        const achStruk = s.strukTarget > 0 ? (s.strukAcv / s.strukTarget) : 0;
-        const achQty = s.qtyTarget > 0 ? (s.qtyAcv / s.qtyTarget) : 0;
-        const achNetSales = s.netSalesTarget > 0 ? (s.netSalesAcv / s.netSalesTarget) : 0;
-        const weightedAchievement = (0.50 * achStruk) + (0.30 * achQty) + (0.20 * achNetSales);
-        return {
-          kdToko: s.kdToko,
-          namaToko: s.namaToko,
-          ac: s.ac,
-          am: s.am,
-          jumlahProduk: s.produkSet.size,
-          strukTarget: s.strukTarget,
-          qtyTarget: s.qtyTarget,
-          netSalesTarget: s.netSalesTarget,
-          strukAcv: s.strukAcv,
-          qtyAcv: s.qtyAcv,
-          netSalesAcv: s.netSalesAcv,
-          stok: s.stok,
-          achStruk: achStruk,
-          achQty: achQty,
-          achNetSales: achNetSales,
-          achievementRpm: achNetSales,
-          weightedAchievement: weightedAchievement
-        };
-      });
+      const activeCodes = new Set([
+        ...masterStores.map(s => s.kdStore),
+        ...ttmStores.map(s => s.kdToko),
+        ...pwpStores.map(s => s.kdStore),
+        ...rpmPerStore.map(s => s.kdToko)
+      ]);
 
-      const rpmPerProduct = Object.keys(rpmProdMap).map(pk => {
-        const p = rpmProdMap[pk];
-        const achStruk = p.strukTarget > 0 ? (p.strukAcv / p.strukTarget) : 0;
-        const achQty = p.qtyTarget > 0 ? (p.qtyAcv / p.qtyTarget) : 0;
-        const achNetSales = p.netSalesTarget > 0 ? (p.netSalesAcv / p.netSalesTarget) : 0;
-        const weightedAchievement = (0.50 * achStruk) + (0.30 * achQty) + (0.20 * achNetSales);
-        return {
-          produk: p.produk,
-          jumlahToko: p.tokoSet.size,
-          strukTarget: p.strukTarget,
-          qtyTarget: p.qtyTarget,
-          netSalesTarget: p.netSalesTarget,
-          strukAcv: p.strukAcv,
-          qtyAcv: p.qtyAcv,
-          netSalesAcv: p.netSalesAcv,
-          stok: p.stok,
-          achStruk: achStruk,
-          achQty: achQty,
-          achNetSales: achNetSales,
-          achievementRpm: achNetSales,
-          weightedAchievement: weightedAchievement
-        };
-      });
-
-      // Perbarui status filter bar
-      const filterDescParts = [];
-      if (selectedAm !== 'ALL') filterDescParts.push(`AM: ${selectedAm}`);
-      if (selectedAc !== 'ALL') filterDescParts.push(`AC: ${selectedAc}`);
-      if (query) filterDescParts.push(`Pencarian: "${query}"`);
-
-      document.getElementById('activeFilterSummary').innerHTML = filterDescParts.length
-        ? `Filter aktif: <strong class="text-indigo-700">${escapeHtml(filterDescParts.join(' &bull; '))}</strong>`
-        : `Menampilkan seluruh data master toko tervalidasi <code class="text-indigo-600 font-semibold">struktur</code>.`;
-
-      const storeCount = filteredMasterStores.length || new Set([
-        ...ttmStores.map(x => x.kdToko),
-        ...pwpStores.map(x => x.kdStore),
-        ...rpmPerStore.map(x => x.kdToko)
-      ]).size;
-
-      document.getElementById('storeCountBadge').textContent = `${storeCount} Toko Terfilter`;
-      document.getElementById('ovActiveStoreTotal').textContent = `${storeCount} Toko`;
+      document.getElementById('storeCountBadge').textContent = `${activeCodes.size} Toko Terfilter`;
+      const ovTotal = document.getElementById('ovActiveStoreTotal');
+      if (ovTotal) ovTotal.textContent = `${activeCodes.size} Toko`;
 
       return {
-        masterStores: filteredMasterStores,
+        masterStores,
         ttmStores,
         ttmItemsSummary,
         pwpStores,
@@ -1797,60 +1557,117 @@
       };
     }
 
+    function buildGroupMetrics(f) {
+      const aggregateBy = (roleKey) => {
+        const map = {};
+        const ensure = (name) => {
+          const k = name || `TANPA ${roleKey.toUpperCase()}`;
+          if (!map[k]) {
+            map[k] = {
+              name: k,
+              ttmCount: 0,
+              ttmTargetSum: 0,
+              ttmBill50k: 0,
+              ttmBillTtm: 0,
+              ttmActualSum: 0,
+              pwpBill100k: 0,
+              pwpBillTissue: 0,
+              pwpSalesAll: 0,
+              pwpSalesMember: 0,
+              rpmTarget: 0,
+              rpmAcv: 0
+            };
+          }
+          return map[k];
+        };
+
+        f.ttmStores.forEach(s => {
+          const g = ensure(s[roleKey]);
+          g.ttmCount += 1;
+          g.ttmTargetSum += toNum(s.targetRedeem);
+          g.ttmBill50k += toNum(s.billLebih50k);
+          g.ttmBillTtm += toNum(s.billTtm);
+          g.ttmActualSum += toNum(s.actualRedeem);
+        });
+
+        f.pwpStores.forEach(s => {
+          const g = ensure(s[roleKey]);
+          g.pwpBill100k += toNum(s.billLebih100k);
+          g.pwpBillTissue += toNum(s.billTissue);
+          g.pwpSalesAll += toNum(s.salesAll);
+          g.pwpSalesMember += toNum(s.salesMember);
+        });
+
+        f.rpmRows.forEach(r => {
+          const g = ensure(r[roleKey]);
+          g.rpmTarget += toNum(r.netSalesTarget);
+          g.rpmAcv += toNum(r.netSalesAcv);
+        });
+
+        return Object.values(map).map(g => {
+          const ttmTargetPct = g.ttmCount > 0 ? (g.ttmTargetSum / g.ttmCount) : 0;
+          const ttmRedeemPct = g.ttmBill50k > 0 ? (g.ttmBillTtm / g.ttmBill50k) : 0;
+          const ttmAchPct = g.ttmTargetSum > 0 ? (g.ttmActualSum / g.ttmTargetSum) : ttmRedeemPct;
+          const pwpRedeemPct = g.pwpBill100k > 0 ? (g.pwpBillTissue / g.pwpBill100k) : 0;
+          const pwpSalesMemberPct = g.pwpSalesAll > 0 ? (g.pwpSalesMember / g.pwpSalesAll) : 0;
+          const rpmAchPct = g.rpmTarget > 0 ? (g.rpmAcv / g.rpmTarget) : 0;
+
+          return {
+            name: g.name,
+            ttmTargetPct,
+            ttmRedeemPct,
+            ttmAchPct,
+            pwpRedeemPct,
+            pwpSalesMemberPct,
+            rpmAchPct
+          };
+        });
+      };
+
+      return {
+        amGroups: aggregateBy('am'),
+        acGroups: aggregateBy('ac')
+      };
+    }
+
     // =====================================================================
-    // SORTING TABEL ASCENDING & DESCENDING
+    // SORTING TABEL & CHART.JS HELPER
     // =====================================================================
-    function toggleTableSort(sortBucketKey, colKey) {
-      const curr = state.sortState[sortBucketKey] || { key: colKey, dir: 'desc' };
-      if (curr.key === colKey) {
-        curr.dir = curr.dir === 'asc' ? 'desc' : 'asc';
+    function toggleTableSort(tableKey, colKey) {
+      const cur = state.sortState[tableKey] || { key: colKey, dir: 'desc' };
+      if (cur.key === colKey) {
+        cur.dir = cur.dir === 'asc' ? 'desc' : 'asc';
       } else {
-        curr.key = colKey;
-        curr.dir = 'desc';
+        cur.key = colKey;
+        cur.dir = 'desc';
       }
-      state.sortState[sortBucketKey] = curr;
+      state.sortState[tableKey] = cur;
       renderAllActiveViews();
     }
 
-    function renderSortableTh(sortBucketKey, colKey, label, alignRight = false) {
-      const curr = state.sortState[sortBucketKey] || {};
-      const isSorted = curr.key === colKey;
-      const indicator = isSorted ? (curr.dir === 'asc' ? '&#9650;' : '&#9660;') : '&#8597;';
-      const alignCls = alignRight ? 'text-right' : 'text-left';
-      return `
-        <th scope="col" onclick="toggleTableSort('${sortBucketKey}', '${colKey}')" class="sortable-th py-3 px-3 ${alignCls} whitespace-nowrap select-none">
-          <span class="inline-flex items-center gap-1.5 ${alignRight ? 'justify-end' : 'justify-start'}">
-            <span>${label}</span>
-            <span class="text-[10px] ${isSorted ? 'text-amber-300 font-extrabold' : 'text-slate-400'}">${indicator}</span>
-          </span>
-        </th>
-      `;
+    function renderSortableTh(tableKey, colKey, label, alignRight = false) {
+      const cur = state.sortState[tableKey] || {};
+      const arrow = cur.key === colKey ? (cur.dir === 'asc' ? ' ▲' : ' ▼') : '';
+      return `<th onclick="toggleTableSort('${tableKey}', '${colKey}')" class="sortable-th py-3 px-3 ${alignRight ? 'text-right' : 'text-left'} whitespace-nowrap">${label}${arrow}</th>`;
     }
 
-    function sortRows(arr, sortBucketKey, valueExtractor) {
-      const curr = state.sortState[sortBucketKey];
-      if (!curr || !curr.key) return arr.slice();
-      const dirFactor = curr.dir === 'asc' ? 1 : -1;
+    function sortRows(rows, tableKey, customGetter = null) {
+      const cur = state.sortState[tableKey];
+      if (!cur) return rows.slice();
+      const factor = cur.dir === 'asc' ? 1 : -1;
 
-      return arr.slice().sort((a, b) => {
-        const va = valueExtractor ? valueExtractor(a, curr.key) : a[curr.key];
-        const vb = valueExtractor ? valueExtractor(b, curr.key) : b[curr.key];
+      return rows.slice().sort((a, b) => {
+        const va = customGetter ? customGetter(a, cur.key) : a[cur.key];
+        const vb = customGetter ? customGetter(b, cur.key) : b[cur.key];
 
-        if (typeof va === 'number' || typeof vb === 'number') {
-          const na = toNum(va);
-          const nb = toNum(vb);
-          if (na !== nb) return (na - nb) * dirFactor;
-          return 0;
+        if (typeof va === 'number' && typeof vb === 'number') {
+          return (va - vb) * factor;
         }
-        return String(va || '').localeCompare(String(vb || ''), 'id', { sensitivity: 'base' }) * dirFactor;
+        return String(va ?? '').localeCompare(String(vb ?? ''), 'id', { numeric: true, sensitivity: 'base' }) * factor;
       });
     }
 
-    // =====================================================================
-    // HELPER CHART.JS (AMAN & RESPONSIF)
-    // =====================================================================
     function upsertChart(canvasId, config) {
-      if (typeof Chart === 'undefined') return;
       const canvas = document.getElementById(canvasId);
       if (!canvas) return;
       if (state.charts[canvasId]) {
@@ -1867,11 +1684,7 @@
         plugins: {
           legend: {
             position: 'top',
-            labels: {
-              boxWidth: 12,
-              usePointStyle: true,
-              font: { size: 11, weight: '700' }
-            }
+            labels: { boxWidth: 12, usePointStyle: true, font: { size: 11, weight: '700' } }
           },
           tooltip: {
             backgroundColor: '#0f172a',
@@ -1892,7 +1705,7 @@
         scales: {
           x: {
             grid: { display: false },
-            ticks: { font: { size: 11, weight: '600' }, color: '#334155' }
+            ticks: { font: { size: 11, weight: '700' }, color: '#334155' }
           },
           y: {
             beginAtZero: true,
@@ -1900,9 +1713,7 @@
             ticks: {
               font: { size: 11, weight: '600' },
               color: '#475569',
-              callback: function (val) {
-                return isPercent ? val + '%' : Number(val).toLocaleString('id-ID');
-              }
+              callback: function (val) { return isPercent ? `${val}%` : val; }
             }
           }
         }
@@ -1910,95 +1721,32 @@
     }
 
     // =====================================================================
-    // AGREGASI DATA PER AM & PER AC
+    // SORTING GRAFIK PER AM & PER AC
     // =====================================================================
-    function buildGroupMetrics(filtered) {
-      const amMap = {};
-      const acMap = {};
+    function onChartSortChange(chartKey, sortSpec) {
+      state.chartSortState[chartKey] = sortSpec;
+      renderAllActiveViews();
+    }
 
-      function ensureGroup(mapObj, key) {
-        if (!key) key = 'LAINNYA';
-        if (!mapObj[key]) {
-          mapObj[key] = {
-            name: key,
-            ttmBill50k: 0,
-            ttmBillTtm: 0,
-            ttmTargetRedeem: 0,
-            ttmActualRedeem: 0,
-            ttmCount: 0,
-            pwpBill100k: 0,
-            pwpBillTissue: 0,
-            pwpSalesAll: 0,
-            pwpSalesMember: 0,
-            rpmNetTarget: 0,
-            rpmNetAcv: 0
-          };
+    function sortChartGroups(groupArr, chartKey) {
+      const spec = state.chartSortState[chartKey] || 'total:desc';
+      const [field, dir] = spec.split(':');
+      const factor = dir === 'asc' ? 1 : -1;
+
+      return groupArr.slice().sort((a, b) => {
+        if (field === 'name') {
+          return String(a.name || '').localeCompare(String(b.name || ''), 'id', { sensitivity: 'base' }) * factor;
         }
-        return mapObj[key];
-      }
-
-      filtered.ttmStores.forEach(s => {
-        const gAm = ensureGroup(amMap, s.am);
-        const gAc = ensureGroup(acMap, s.ac);
-        [gAm, gAc].forEach(g => {
-          g.ttmBill50k += toNum(s.billLebih50k);
-          g.ttmBillTtm += toNum(s.billTtm);
-          g.ttmTargetRedeem += toNum(s.targetRedeem);
-          g.ttmActualRedeem += toNum(s.actualRedeem);
-          g.ttmCount += 1;
-        });
+        const getVal = (item) => {
+          if (field === 'total') {
+            return toNum(item.ttmRedeemPct) + toNum(item.pwpRedeemPct) + toNum(item.rpmAchPct);
+          }
+          return toNum(item[field]);
+        };
+        const diff = getVal(a) - getVal(b);
+        if (diff !== 0) return diff * factor;
+        return String(a.name || '').localeCompare(String(b.name || ''), 'id', { sensitivity: 'base' });
       });
-
-      filtered.pwpStores.forEach(s => {
-        const gAm = ensureGroup(amMap, s.am);
-        const gAc = ensureGroup(acMap, s.ac);
-        [gAm, gAc].forEach(g => {
-          g.pwpBill100k += toNum(s.billLebih100k);
-          g.pwpBillTissue += toNum(s.billTissue);
-          g.pwpSalesAll += toNum(s.salesAll);
-          g.pwpSalesMember += toNum(s.salesMember);
-        });
-      });
-
-      filtered.rpmRows.forEach(r => {
-        const gAm = ensureGroup(amMap, r.am);
-        const gAc = ensureGroup(acMap, r.ac);
-        [gAm, gAc].forEach(g => {
-          g.rpmNetTarget += toNum(r.netSalesTarget);
-          g.rpmNetAcv += toNum(r.netSalesAcv);
-        });
-      });
-
-      function finalize(mapObj) {
-        return Object.keys(mapObj).sort().map(k => {
-          const g = mapObj[k];
-          const ttmRedeemPct = g.ttmBill50k > 0 ? (g.ttmBillTtm / g.ttmBill50k) : 0;
-          const ttmTargetPct = g.ttmCount > 0 ? (g.ttmTargetRedeem / g.ttmCount) : 0;
-          const ttmAchPct = g.ttmTargetRedeem > 0 ? (g.ttmActualRedeem / g.ttmTargetRedeem) : ttmRedeemPct;
-
-          // PWP Tisu AM/AC: Bill Tissue (Col D) / Bill >100k (Col C)
-          const pwpRedeemPct = g.pwpBill100k > 0 ? (g.pwpBillTissue / g.pwpBill100k) : 0;
-          const pwpSalesMemberPct = g.pwpSalesAll > 0 ? (g.pwpSalesMember / g.pwpSalesAll) : 0;
-
-          // RPM AM/AC: Net Sales ACV (Col H) / Net Sales Target (Col E)
-          const rpmAchPct = g.rpmNetTarget > 0 ? (g.rpmNetAcv / g.rpmNetTarget) : 0;
-
-          return {
-            name: g.name,
-            ttmRedeemPct,
-            ttmTargetPct,
-            ttmAchPct,
-            pwpRedeemPct,
-            pwpSalesMemberPct,
-            rpmAchPct
-          };
-        });
-      }
-
-      return {
-        amGroups: finalize(amMap),
-        acGroups: finalize(acMap)
-      };
     }
 
     // =====================================================================
@@ -2035,10 +1783,7 @@
       document.getElementById('ovRpmStok').textContent = formatInt(rpmStok);
 
       // Grafik Perbandingan Per AM
-      const rekapanAmSorted = groups.amGroups.slice().sort((a, b) =>
-        (toNum(b.ttmRedeemPct) + toNum(b.pwpRedeemPct) + toNum(b.rpmAchPct)) -
-        (toNum(a.ttmRedeemPct) + toNum(a.pwpRedeemPct) + toNum(a.rpmAchPct))
-      );
+      const rekapanAmSorted = sortChartGroups(groups.amGroups, 'rekapanAm');
       upsertChart('chartRekapanAm', {
         type: 'bar',
         data: {
@@ -2068,10 +1813,7 @@
       });
 
       // Grafik Perbandingan Per AC
-      const rekapanAcSorted = groups.acGroups.slice().sort((a, b) =>
-        (toNum(b.ttmRedeemPct) + toNum(b.pwpRedeemPct) + toNum(b.rpmAchPct)) -
-        (toNum(a.ttmRedeemPct) + toNum(a.pwpRedeemPct) + toNum(a.rpmAchPct))
-      );
+      const rekapanAcSorted = sortChartGroups(groups.acGroups, 'rekapanAc');
       upsertChart('chartRekapanAc', {
         type: 'bar',
         data: {
@@ -2214,7 +1956,7 @@
       document.getElementById('ttmKpiAch').textContent = formatPct(achPct);
 
       // Grafik TTM Per AM: Target (Col C), Redemption, dan Achievement
-      const ttmAmSorted = groups.amGroups.slice().sort((a, b) => toNum(b.ttmAchPct) - toNum(a.ttmAchPct));
+      const ttmAmSorted = sortChartGroups(groups.amGroups, 'ttmAm');
       upsertChart('chartTtmAm', {
         type: 'bar',
         data: {
@@ -2244,7 +1986,7 @@
       });
 
       // Grafik TTM Per AC: Target (Col C), Redemption, dan Achievement
-      const ttmAcSorted = groups.acGroups.slice().sort((a, b) => toNum(b.ttmAchPct) - toNum(a.ttmAchPct));
+      const ttmAcSorted = sortChartGroups(groups.acGroups, 'ttmAc');
       upsertChart('chartTtmAc', {
         type: 'bar',
         data: {
@@ -2384,7 +2126,7 @@
       document.getElementById('pwpKpiSalesMember').textContent = formatPct(memberPct);
 
       // Grafik Bar PWP Tisu Per AM
-      const pwpAmSorted = groups.amGroups.slice().sort((a, b) => toNum(b.pwpRedeemPct) - toNum(a.pwpRedeemPct));
+      const pwpAmSorted = sortChartGroups(groups.amGroups, 'pwpAm');
       upsertChart('chartPwpAm', {
         type: 'bar',
         data: {
@@ -2408,7 +2150,7 @@
       });
 
       // Grafik Bar PWP Tisu Per AC
-      const pwpAcSorted = groups.acGroups.slice().sort((a, b) => toNum(b.pwpRedeemPct) - toNum(a.pwpRedeemPct));
+      const pwpAcSorted = sortChartGroups(groups.acGroups, 'pwpAc');
       upsertChart('chartPwpAc', {
         type: 'bar',
         data: {
@@ -2530,7 +2272,7 @@
       document.getElementById('rpmKpiStok').textContent = formatInt(stokSum);
 
       // Grafik Bar Achievement RPM Per AM (Net Sales ACV / Net Sales Target)
-      const rpmAmSorted = groups.amGroups.slice().sort((a, b) => toNum(b.rpmAchPct) - toNum(a.rpmAchPct));
+      const rpmAmSorted = sortChartGroups(groups.amGroups, 'rpmAm');
       upsertChart('chartRpmAm', {
         type: 'bar',
         data: {
@@ -2548,7 +2290,7 @@
       });
 
       // Grafik Bar Achievement RPM Per AC (Net Sales ACV / Net Sales Target)
-      const rpmAcSorted = groups.acGroups.slice().sort((a, b) => toNum(b.rpmAchPct) - toNum(a.rpmAchPct));
+      const rpmAcSorted = sortChartGroups(groups.acGroups, 'rpmAc');
       upsertChart('chartRpmAc', {
         type: 'bar',
         data: {
